@@ -4,7 +4,7 @@
 |   **Nombre**  	|         **Correo**        	| **Usuario Github** 	|
 |:-------------:	|:-------------------------:	|:------------------:	|
 | Martin Galvan 	| md.galvan@uniandes.edu.co 	| MartinGalvanCastro 	|
-|               	|                           	|                    	|
+| Andrés Duque          | a.duquec@uniandes.edu.co      | DukkeA                    	|
 |               	|                           	|                    	|
 |               	|                           	|                    	|
 
