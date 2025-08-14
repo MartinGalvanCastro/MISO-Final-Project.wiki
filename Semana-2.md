@@ -1,4 +1,3 @@
-## Documento de Alcance.
 ### EDT
 ### Formato Arbol:
 <img width="1500" height="950" alt="EDT" src="https://github.com/user-attachments/assets/cef779fb-49d4-4751-a3e6-03a3acd5a381" />
