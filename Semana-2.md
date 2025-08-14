@@ -284,6 +284,9 @@ El proyecto MediSupply tiene como finalidad desarrollar una plataforma integral 
 Basandose en el EDT desarrollado, el equipo definio que el esfuerzo estimado para desarrollar la plataforma de MeddiSupply es de 96 horas / desarrollador contando con un equipo de 4 desarolladores durante 8 semanas.
 
 #### Modelo de Contexto
+
+<img width="1134" height="976" alt="image" src="https://github.com/user-attachments/assets/44df2348-755f-4d30-9594-7ade4ee0b7ef" />
+
 #### Modelo de Dominio
 #### Modelo de Componentes
 #### Modelo de Despliegue
