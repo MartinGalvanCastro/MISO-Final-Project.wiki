@@ -198,14 +198,14 @@ Ejecutar pruebas continuas durante el desarrollo del proyecto, incluyendo prueba
 - Dispositivos móviles Android e iOS para pruebas físicas y emuladas.
 
 #### Recursos Económicos
-No se asigna presupuesto adicional para subcontratación; todo el proceso se ejecutará internamente.
+No se asigna presupuesto adicional para subcontratación; todo el proceso se ejecutará internamente dado que el presupuesto para las pruebas está asignado dentro del presupuesto global del proyecto. 
 
 ### Tipos de pruebas
 
 | Nivel | Tipo | Técnica | Objetivo |
 |-------|------|---------|----------|
 | Unitario | Funcionales y caja blanca | Pytest, Jest | Validar el correcto funcionamiento de componentes individuales. |
-| Integración | Funcionales, unitarias y caja negra | Playwright API testing | Verificar la comunicación y flujo de datos entre módulos. |
+| Integración | Funcionales y caja negra | Playwright API testing | Verificar la comunicación y flujo de datos entre módulos. |
 | Performance | No funcionales | k6 | Validar tiempos de respuesta y resistencia bajo carga. |
 | Aceptación | E2E | Playwright, Detox | Validar flujos completos en web y móvil antes de release. |
 
