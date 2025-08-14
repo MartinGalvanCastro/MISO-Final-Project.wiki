@@ -123,8 +123,6 @@ Teniendo en cuenta el contexto de la aplicación y el planteamiento del problema
 
 ## Estrategia de pruebas
 
-A continuación, la estrategia de pruebas para el proyecto **MediSupply**.
-
 ### Aplicación bajo pruebas
 **Nombre Aplicación:** MediSupply  
 **Versión:** 1.0  
