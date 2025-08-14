@@ -22,9 +22,7 @@
 | 3       | Pruebas                                                      | Validación de calidad del sistema |
 | 3.1     | Pruebas unitarias                                            | Validación a nivel de componente |
 | 3.2     | Pruebas de integración                                       | Verificación de comunicación entre módulos |
-| 3.3     | Pruebas funcionales                                          | Verificación de funcionalidades completas |
-| 3.4     | Pruebas E2E                                                  | Validación de flujos completos |
-| 3.5     | Pruebas de aceptación de usuario (UAT)                       | Validación final por stakeholders |
+| 3.3     | Pruebas E2E                                                  | Validación de flujos completos |
 | 4       | Despliegue                                                   | Puesta en marcha de la solución |
 | 4.1     | Instalación de ambientes de pruebas y producción             | Preparación de infraestructura |
 | 4.2     | Publicación en producción                                    | Lanzamiento de la aplicación |
