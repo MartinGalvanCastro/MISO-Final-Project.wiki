@@ -288,6 +288,116 @@ Basandose en el EDT desarrollado, el equipo definio que el esfuerzo estimado par
 <img width="1134" height="976" alt="image" src="https://github.com/user-attachments/assets/44df2348-755f-4d30-9594-7ade4ee0b7ef" />
 
 #### Modelo de Dominio
+
+![Modelo dominio](https://github.com/user-attachments/assets/c5d396d1-b941-495f-b973-6ce26cf0494a)
+
+**Product**
+
+**Qué es**: definición única del SKU.  
+**Campos clave**: `productId`, `name`, `category`, `isControlled`, `unitPrice`, `storageTempRange`, `requiresColdChain`, `policiesJson`.  
+**Responsabilidad**: centralizar atributos comerciales y restricciones básicas (temperatura, control sanitario) y compactar reglas tributarias/regulatorias por país en `policiesJson`.  
+**Reglas**:
+- Si `isControlled = true`, aplicar validaciones adicionales en compras/ventas.  
+- Si `requiresColdChain = true`, solo permitir almacenes que soporten cadena de frío.  
+**Relaciones**: referenciado por `PurchaseOrderItem`, `StockItem`, `OrderItem`.
+
+**Supplier**
+
+**Qué es**: proveedor que oferta productos.  
+**Campos**: `supplierId`, `name`.  
+**Responsabilidad**: origen de órdenes de compra.  
+**Relaciones**: `PurchaseOrder` apunta a un `Supplier`.
+
+**PurchaseOrder / PurchaseOrderItem**
+
+**Qué es**: solicitud de abastecimiento al proveedor.  
+**Campos**:
+- `PurchaseOrder`: `poId`, `status`, `createdAt`, `supplierId`.  
+- `PurchaseOrderItem`: `productId`, `quantity`, `unitCost`, `expectedDate`.  
+**Responsabilidad**: registrar cantidades/costos y habilitar recepción de stock.  
+**Reglas**:
+- `status`: `Draft → Approved → Received/Closed`.  
+- Validar cadena de frío al aprobar.  
+**Relaciones**: `PurchaseOrder` 1—* `PurchaseOrderItem`.
+
+**Warehouse**
+
+**Qué es**: bodega o centro de distribución.  
+**Campos**: `whId`, `country`, `supportsColdChain`.  
+**Responsabilidad**: contexto físico para existencias y despachos.  
+**Relaciones**: 1—* con `StockItem`; 1—* con `Shipment`.
+
+**StockItem**
+
+**Qué es**: existencia por producto y lote dentro de una bodega.  
+**Campos**: `stockId`, `productId`, `warehouseId`, `batch`, `expirationDate`, `qty`, `reservedQty`.  
+**Responsabilidad**: disponibilidad operativa para reserva/fulfillment; trazabilidad por lote y vencimiento.  
+**Reglas**:
+- `reservedQty ≤ qty`.  
+- No reservar si `expirationDate` vencida.  
+**Relaciones**: pertenece a un `Warehouse` y referencia un `Product`.
+
+**Institution**
+
+**Qué es**: cliente institucional (hospital, clínica, laboratorio).  
+**Campos**: `institutionId`, `name`, `type`, `geoLocation`, `taxId`, `accountManagerId`.  
+**Responsabilidad**: origen de pedidos y base para reportes comerciales.  
+**Reglas**: `taxId` validado antes de permitir pedidos.
+
+**Order / OrderItem**
+
+**Qué es**: pedido del cliente.  
+**Campos**:
+- `Order`: `orderId`, `institutionId`, `status`, `createdAt`, `promisedETA`.  
+- `OrderItem`: `productId`, `quantity`, `unitPrice`.  
+**Responsabilidad**: registrar intención de compra y reservar stock antes de confirmar.  
+**Reglas**:
+- Confirmar solo si reserva de stock exitosa.  
+- `promisedETA` se calcula al confirmar.  
+**Relaciones**: `Institution` 1—* `Order`; `Order` 1—* `OrderItem`; `Order` 1—* `Shipment`.
+
+**Shipment**
+
+**Qué es**: cumplimiento del pedido.  
+**Campos**: `shipmentId`, `orderId`, `warehouseId`, `status`, `eta`.  
+**Responsabilidad**: estado logístico y ETA sin modelar rutas ni vehículos.  
+**Reglas**: transición de estados simple (`Ready → InTransit → Delivered/Returned`).  
+**Relaciones**: `Shipment` pertenece a un `Order` y se origina en un `Warehouse`.
+
 #### Modelo de Componentes
+
+![Modelo componentes](https://github.com/user-attachments/assets/540493f2-c3bd-4cf9-b297-5ed7d0dd3653)
+
+**Capa de Cliente**
+
+- **Web App (Backoffice)**: usada por administrativos y supervisores. Gestionan productos, proveedores, pedidos y reportes.
+- **Mobile App – Fuerza de Ventas**: usada por gerentes de cuenta en campo. Permite consultar clientes, registrar visitas y crear pedidos en tiempo real.
+- **Mobile App – Clientes**: usada directamente por hospitales, clínicas o laboratorios para crear pedidos, consultar estados y recibir notificaciones de entregas.
+
+**Capa de Perímetro**
+
+- **API Gateway**: único punto de entrada. Hace enrutamiento de peticiones, balanceo de carga y protege de ataques (rate limiting, WAF).  
+- **Auth Service**: gestiona la autenticación (MFA, JWT). Garantiza que solo usuarios válidos entren.  
+
+
+**Capa de Orquestación (BFF – Backend for Frontend)**
+
+- **BFF Web** y **BFF Mobile**: adaptan las respuestas de los microservicios al formato que necesita cada frontend (ejemplo: juntar varias consultas en una sola llamada para reducir latencia).  
+
+**Capa de Servicios de Dominio**
+
+- **CatalogoService**: gestiona productos y sus políticas básicas (condiciones de almacenamiento, control sanitario, impuestos por país).  
+- **PurchasingService**: maneja proveedores y órdenes de compra. Se conecta con bancos si hace falta procesar pagos.  
+- **InventoryService**: controla stock por bodega y lote (`StockItem`). Atiende reservas para pedidos.  
+- **OrderService**: gestiona los pedidos de los clientes institucionales. Solo confirma si hay inventario reservado.  
+- **ShipmentService**: se encarga de los envíos. Relaciona un pedido con la bodega de salida y mantiene estados (`Ready → InTransit → Delivered`). Puede consultar mapas y telemetría (IoT).
+
+**Infraestructura Compartida**
+
+- **Cache (Redis)**: acelera consultas calientes (ejemplo: disponibilidad de inventario, productos frecuentes).  
+- **Event Bus / Queue**: canal para mensajes entre servicios (ejemplo: `POReceived` → actualizar inventario, `OrderConfirmed` → crear envío).  
+- **Object Storage**: almacena archivos grandes (catálogos masivos, fotos de entregas, videos de evidencia).  
+- **Observabilidad**: monitoreo centralizado (logs, métricas, trazas) para cumplir SLA de disponibilidad 99.95%.
+
 #### Modelo de Despliegue
 
