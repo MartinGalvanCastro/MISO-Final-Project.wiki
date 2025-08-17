@@ -366,7 +366,7 @@ Basandose en el EDT desarrollado, el equipo definio que el esfuerzo estimado par
 
 #### Modelo de Componentes
 
-![Modelo componentes](https://github.com/user-attachments/assets/540493f2-c3bd-4cf9-b297-5ed7d0dd3653)
+![Modelo componentes](https://github.com/user-attachments/assets/1f3919f5-284f-4d52-8597-c57de1008615)
 
 **Capa de Cliente**
 
