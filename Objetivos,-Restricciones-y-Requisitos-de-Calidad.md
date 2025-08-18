@@ -1,5 +1,3 @@
-## Objetivos, Restricciones y Requisitos de Calidad.
-
 ### Objetivos
 - Incrementar los ingresos anuales en un 10% año a año durante los próximos 4 años, alcanzando $142,4 millones en el año 4.
 - Reducir en un 60% las pérdidas por vencimiento de productos y en un 30% los pedidos rechazados en menos de dos años.
