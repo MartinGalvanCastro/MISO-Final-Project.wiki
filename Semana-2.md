@@ -5,4 +5,4 @@ Aqui se puede encontrar cada uno de los elementos a evaluar:
 3. [Documento de estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas)
 4. [Visión de arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Visi%C3%B3n-de-Arquitectura)  
 5. [Board del proyecto actualizado](https://github.com/users/MartinGalvanCastro/projects/3)
-6. Video con evidencias
+6. [Video con evidencias](https://voicethread.com/myvoice/thread/31396849/177586943)
