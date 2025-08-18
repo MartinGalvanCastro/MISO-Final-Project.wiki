@@ -4,12 +4,12 @@
   * [EDT en formato arbol](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Alcance#formato-arbol)
   * [EDT en formato tabular](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Alcance#formato-tabular)
 * [Hoja de trabajo](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad)
-  * Objetivos
-  * Restricciones de Negocio
-  * Restricciones de Tecnología
-  * Requisitos de Calidad
-  * Backlog de Arquitecturas
+  * [Objetivos](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#objetivos)
+  * [Restricciones de Negocio](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#restricciones-de-negocio)
+  * [Restricciones de Tecnología](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#restricciones-de-tecnolog%C3%ADa)
+  * [Requisitos de Calidad](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#requisitos-de-calidad)
+  * [Backlog de Arquitecturas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#backlog-de-arquitectura)
 * [Estrategia de Pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas)
-  * Aplicación bajo pruebas
-  * Contexto de la estrategia de pruebas
-  * Presupuesto de pruebas
+  * [Aplicación bajo pruebas]()
+  * [Contexto de la estrategia de pruebas]()
+  * [Presupuesto de pruebas]()
