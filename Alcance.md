@@ -3,7 +3,7 @@
 
 Tambien puede ir al siguiente link para ver mejor el diagrama [Link diagrama de arbol](https://lucid.app/lucidchart/57d954bd-7d70-4cd1-98d8-291e8e16ec65/edit?viewport_loc=-1196%2C-72%2C4043%2C1975%2CK88GsazrYqdu&invitationId=inv_81f42079-f4fc-4dee-9d6c-da692480bed5) 
 
-#### Formato Tabular:
+### Formato Tabular:
 | Código  | Entregable / Paquete de trabajo                              | Descripción breve |
 |---------|--------------------------------------------------------------|-------------------|
 | 1       | Documentación y Diseño                                       | Preparación de documentación base y diseño del sistema |
