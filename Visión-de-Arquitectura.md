@@ -184,3 +184,13 @@ Basandose en el EDT desarrollado, el equipo definio que el esfuerzo estimado par
 - **Observabilidad**: monitoreo centralizado (logs, métricas, trazas) para cumplir SLA de disponibilidad 99.95%.
 
 #### Modelo de Despliegue
+
+Para el modelo de despliegue, primero se muestra como va a estar distribuido los clusters de Kubernetes, y que servicio se va a desplegar en cada uno. En este se puede ver que servicios se van a desplegar como por ejemplo el BFF service, que sera el servicio encargado de hacer agregacion para servir el Backend For Frontend
+<img width="2160" height="1260" alt="Cluster EKS" src="https://github.com/user-attachments/assets/b2ce6f66-76ab-405b-b9eb-14bbe0dbea58" />
+
+
+Finalmente, se muestra como es la arquitectura en la nube completa de la aplicacion. Podemos ver que se va a manejar un sistema multi-region, desplegando los clusters en dos regiones diferentes. Para asegurar correctamente la Autorizacion y Autenticacion se usara AWS Cognito, y otros servicios de AWS como S3 y DynamoDB para almacenaje.  
+<img width="1860" height="1160" alt="Cloud Deployment" src="https://github.com/user-attachments/assets/eab9dcc8-33ec-47d5-adfd-3dd3f7083da3" />
+
+
+
