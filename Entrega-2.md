@@ -1,4 +1,4 @@
-Semana 2 
+## Semana 2 
 
 * [Documento de alcance](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Alcance)
   * EDT en formato arbol 
