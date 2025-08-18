@@ -1,5 +1,5 @@
 ### Formato Arbol:
-[<img width="1800" height="1000" alt="Disign Thinking - proyecto final" src="https://github.com/user-attachments/assets/242853ff-6eb8-4bd5-90cc-04f54565a8e1" />](https://lucid.app/lucidchart/57d954bd-7d70-4cd1-98d8-291e8e16ec65/edit?viewport_loc=-1196%2C-72%2C4043%2C1975%2CK88GsazrYqdu&invitationId=inv_81f42079-f4fc-4dee-9d6c-da692480bed5)
+[<img width="1600" height="1000" alt="Disign Thinking - proyecto final" src="https://github.com/user-attachments/assets/242853ff-6eb8-4bd5-90cc-04f54565a8e1" />](https://lucid.app/lucidchart/57d954bd-7d70-4cd1-98d8-291e8e16ec65/edit?viewport_loc=-1196%2C-72%2C4043%2C1975%2CK88GsazrYqdu&invitationId=inv_81f42079-f4fc-4dee-9d6c-da692480bed5)
 
 #### Formato Tabular:
 | Código  | Entregable / Paquete de trabajo                              | Descripción breve |
