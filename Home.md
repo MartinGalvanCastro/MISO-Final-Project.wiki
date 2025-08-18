@@ -6,7 +6,7 @@
 | Martin Galvan 	| md.galvan@uniandes.edu.co 	| MartinGalvanCastro 	|
 | Andrés Duque          | a.duquec@uniandes.edu.co      | DukkeA                    	|
 | Juan Motta            | ja.lopezm123@uniandes.edu.co     	|                    	|
-| Diego Fonseca              	|  da.fonseca@uniandes.edu.co                         	|                    	|
+| Diego Fonseca              	|  da.fonseca@uniandes.edu.co                         	| Dafonseca15                   	|
 
 
 ## Acta constitución del Equipo
