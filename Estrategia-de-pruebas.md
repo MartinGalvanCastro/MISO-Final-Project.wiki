@@ -85,5 +85,29 @@ No se asigna presupuesto adicional para subcontratación; todo el proceso se eje
 | Aceptación | E2E | Playwright, Detox | Validar flujos completos en web y móvil antes de release. |
 
 ### Distribución de esfuerzo
-Se aplicará el modelo piramidal de automatización: **60% pruebas unitarias**, **25% de integración**, **15% E2E**.  
-La ejecución será continua, alineada con el ciclo de desarrollo, para detectar y corregir defectos lo antes posible.
+Se adopta el modelo piramidal de automatización, donde la mayor parte del esfuerzo se dedica a pruebas unitarias, seguido de integración y finalmente E2E.
+
+#### Esquema de esfuerzo
+- **Pruebas unitarias** (60%) → 38,4 h ≈ 40 h
+- **Pruebas de integración** (25%) → 16 h
+- **Pruebas E2E** (15%) → 9,6 h ≈ 8 h
+- Total esfuerzo: **64 horas / 4 testers = 16 h por tester durante el proyecto**
+
+#### Distribucion por nivel de prueba
+| Nivel de Prueba | % Esfuerzo | Horas Totales | Horas por Tester | Herramientas |
+|-----------------|------------|---------------|------------------|--------------|
+| Unitarias | 60% | 40 h | 10 h | Pytest, Jest |
+| Integración | 25% | 16 h | 4 h | Playwright API Testing |
+| E2E (Web/Móvil) | 15% | 8 h | 2 h | Playwright, Detox |
+| TOTAL | 100% | 64 h | 16 h | - |
+
+#### Distribucion por Sprint
+| Sprint | Actividad | Horas totales | Horas por Tester | Relación con pirámide |
+|--------|-----------|---------------|------------------|-----------------------|
+| 1 | Diseño de casos de prueba (positivos/negativos) | 8 h | 2 h | Base para todos los niveles |
+| 2 | Creación de pruebas unitarias (Pytest/Jest) | 16 h | 4 h | Unitarias (60%) |
+| 3 | Pruebas de integración API y performance (k6) | 16 h | 4 h | Integración (25%) |
+| 4-5 | Pruebas E2E Web (Playwright) | 8 h | 2 h | E2E (15%) |
+| 6-7 | Pruebas E2E Móvil (Detox) y aceptación | 8 h | 2 h | E2E (15%) |
+| 8 | Validación CI/CD (pipelines automáticos) | 8 h | 2 h | Soporte transversal |
+| TOTAL | - | 64 h | 16 h | - |
