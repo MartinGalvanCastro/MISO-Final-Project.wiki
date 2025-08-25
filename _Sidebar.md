@@ -32,7 +32,7 @@
   * [Historias de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Arquitectura#backlog-de-historias-de-arquitectura)
   * [Historias de Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario#backlog-de-historias-de-usuario--web)
   * [Historias de Movil](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario#backlog-de-historias-de-usuario--m%C3%B3vil)
-  * [Puntos de Historia](hhttps://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario#priorizaci%C3%B3n-global-de-historias-de-usuario-y-arquitectura)
+  * [Puntos de Historia](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario#priorizaci%C3%B3n-global-de-historias-de-usuario-y-arquitectura)
 * [Documento de estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas)
   * [Componentes a probar](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas#componentes-para-probar-funcionalidades-core)
   * [Alcance y tipos de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas#alcance-y-tipos-de-pruebas)
