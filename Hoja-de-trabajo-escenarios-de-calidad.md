@@ -1,0 +1,1 @@
+se incluyen al menos dos escenarios por requisito definido que  permitan validar posteriormente los ASR del proyecto.
