@@ -1,0 +1,1 @@
+Documento de estrategia de pruebas
