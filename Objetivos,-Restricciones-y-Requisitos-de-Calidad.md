@@ -49,7 +49,6 @@ Teniendo en cuenta el contexto de la aplicación y el planteamiento del problema
 * Mantenibilidad – Código modular, documentación actualizada y facilidad de actualización.
 
 ### Backlog de Arquitectura
-## Backlog de Arquitectura (Corregido)
 
 | Identificador | Atributo de Calidad              | Nombre                             | Descripción                                                                                                        | Responsable            |
 |---------------|----------------------------------|------------------------------------|--------------------------------------------------------------------------------------------------------------------|------------------------|
