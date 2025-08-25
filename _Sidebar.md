@@ -32,8 +32,6 @@
   * [Historias de Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Web)
   * [Historias de Movil](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Movil)
   * [Puntos de Historia](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Puntos-de-Historia)
-  * [Requisitos de Calidad](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#requisitos-de-calidad)
-  * [Backlog de Arquitecturas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#backlog-de-arquitectura)
 * [Estrategia de Pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas)
   * [Aplicación bajo pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#aplicaci%C3%B3n-bajo-pruebas)
   * [Contexto de la estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#contexto-de-la-estrategia-de-pruebas)
