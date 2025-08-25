@@ -27,7 +27,7 @@
   
 ## Semana 3
 * [Hoja de trabajo escenarios de calidad](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Hoja-de-trabajo-escenarios-de-calidad)
-  * [Escenarios de Calidad de arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Escenarios-de-Calidad-de-arquitectura)
+  * [Escenarios de Calidad de arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Hoja-de-trabajo-escenarios-de-calidad#escenarios-de-calidad-asl)
 * [Historias de usuario](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario)
   * [Historias de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Arquitectura)
   * [Historias de Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Web)
