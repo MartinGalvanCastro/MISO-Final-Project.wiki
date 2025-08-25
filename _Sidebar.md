@@ -26,10 +26,9 @@
 
   
 ## Semana 3
-* [Documento de alcance](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Alcance)
-  * [EDT en formato arbol](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Alcance#formato-arbol)
-  * [EDT en formato tabular](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Alcance#formato-tabular)
-* [Hoja de trabajo](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad)
+* [Hoja de trabajo escenarios de calidad](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Hoja-de-trabajo-escenarios-de-calidad)
+  * [Historias de usuario](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario)
+* [Historias de usuario](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario)
   * [Objetivos](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#objetivos)
   * [Restricciones de Negocio](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#restricciones-de-negocio)
   * [Restricciones de Tecnología](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#restricciones-de-tecnolog%C3%ADa)
