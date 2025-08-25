@@ -11,7 +11,7 @@
   * [Backlog de Arquitecturas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Objetivos,-Restricciones-y-Requisitos-de-Calidad#backlog-de-arquitectura)
 * [Estrategia de Pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas)
   * [Aplicación bajo pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#aplicaci%C3%B3n-bajo-pruebas)
-  * [Contexto de la estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#contexto-de-la-estrategia-de-pruebas)
+  * [Alcance y tipos de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas#alcance-y-tipos-de-pruebas)
   * [Presupuesto de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#presupuesto-de-pruebas)
 * [Vision de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Visi%C3%B3n-de-Arquitectura#visi%C3%B3n-de-arquitectura)
   * [Problema a resolver](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Visi%C3%B3n-de-Arquitectura#problema-a-resolver)
