@@ -34,7 +34,7 @@
   * [Historias de Movil](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Movil)
   * [Puntos de Historia](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Puntos-de-Historia)
 * [Documento de estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas)
-  * [Componentes a probar](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Componentes-a-probar)
+  * [Componentes a probar](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas#componentes-para-probar-funcionalidades-core)
   * [Contexto de la estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#contexto-de-la-estrategia-de-pruebas)
   * [Presupuesto de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#presupuesto-de-pruebas)
 * [Definicion de Framework](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework)
