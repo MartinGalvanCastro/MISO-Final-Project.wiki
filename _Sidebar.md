@@ -27,9 +27,8 @@
   
 ## Semana 3
 * [Hoja de trabajo escenarios de calidad](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Hoja-de-trabajo-escenarios-de-calidad)
-  * [Escenarios de Calidad de arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Arquitectura)
+  * [Escenarios de Calidad de arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Escenarios-de-Calidad-de-arquitectura)
 * [Historias de usuario](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario)
-  * [Historias de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Arquitectura)
   * [Historias de Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Web)
   * [Historias de Movil](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Movil)
   * [Puntos de Historia](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Puntos-de-Historia)
@@ -37,3 +36,6 @@
   * [Componentes a probar](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Componentes-a-probar)
   * [Contexto de la estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#contexto-de-la-estrategia-de-pruebas)
   * [Presupuesto de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#presupuesto-de-pruebas)
+* [Definicion de Framework](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework)
+  * [Framework Componente Web]()
+  * [Framework Componente Movil]()
