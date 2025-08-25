@@ -35,7 +35,7 @@
   * [Puntos de Historia](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Puntos-de-Historia)
 * [Documento de estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas)
   * [Componentes a probar](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas#componentes-para-probar-funcionalidades-core)
-  * [Contexto de la estrategia de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#contexto-de-la-estrategia-de-pruebas)
+  * [Alcance y tipos de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Documento-de-estrategia-de-pruebas#alcance-y-tipos-de-pruebas)
   * [Presupuesto de pruebas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Estrategia-de-pruebas#presupuesto-de-pruebas)
 * [Definicion de Framework](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework)
   * [Framework Componente Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework#framework-para-el-componente-web)
