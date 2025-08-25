@@ -5,7 +5,7 @@
 |:-------------:	|:-------------------------:	|:------------------:	|
 | Martin Galvan 	| md.galvan@uniandes.edu.co 	| MartinGalvanCastro 	|
 | Andrés Duque          | a.duquec@uniandes.edu.co      | DukkeA                    	|
-| Juan Motta            | ja.lopezm123@uniandes.edu.co     	|                    	|
+| Juan Motta            | ja.lopezm123@uniandes.edu.co     	| Juan-Andres-Motta                    	|
 | Diego Fonseca              	|  da.fonseca@uniandes.edu.co                         	| Dafonseca15                   	|
 
 
