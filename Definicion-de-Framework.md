@@ -10,12 +10,12 @@
 | **Playwright** | Framework para pruebas E2E en web. | Flujos completos en Next.js. |
 | **Detox** | Framework para pruebas E2E en móvil. | Flujos completos en React Native. |
 
-### Framework para el componente web (alineado con test e internacionalización)
+### Framework para el componente web
 | Componente | Framework | Complementos | Alcance |
 |------------|-----------|--------------|---------|
 | **Frontend Web** | React (Next.js, TypeScript) | ShadCN (UI), TailwindCSS (estilos), **Jest + React Testing Library** (tests), **Playwright** (E2E), **next-i18next** (internacionalización). | Construcción de la aplicación web, interfaz accesible, soporte multilenguaje, pruebas unitarias, de integración y E2E. |
 
-### Framework para el componente móvil (alineado con test e internacionalización)
+### Framework para el componente móvil
 | Componente | Framework | Complementos | Alcance |
 |------------|-----------|--------------|---------|
 | **Frontend Móvil** | React Native (TypeScript) | React Native Testing Library (tests de integración), Detox (E2E), **react-intl** o **react-i18next** (internacionalización). | Construcción de la aplicación móvil, pruebas unitarias y de integración, soporte multilenguaje. |
