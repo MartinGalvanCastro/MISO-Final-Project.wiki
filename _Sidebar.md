@@ -29,6 +29,7 @@
 * [Hoja de trabajo escenarios de calidad](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Hoja-de-trabajo-escenarios-de-calidad)
   * [Escenarios de Calidad de arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Escenarios-de-Calidad-de-arquitectura)
 * [Historias de usuario](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-usuario)
+  * [Historias de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Arquitectura)
   * [Historias de Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Web)
   * [Historias de Movil](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Movil)
   * [Puntos de Historia](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Puntos-de-Historia)
