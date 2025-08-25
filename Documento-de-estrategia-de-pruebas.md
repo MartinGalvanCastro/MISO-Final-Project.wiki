@@ -28,13 +28,7 @@
 - Gestión transaccional con PostgreSQL.
 - Auditoría y trazabilidad de operaciones críticas.
 
-#### Diagrama de Arquitectura
-Ver apartado 4, Visión de arquitectura.
-
-#### Diagrama de Contexto
-Ver apartado 4, Visión de arquitectura.
-
-### Contexto de la estrategia de pruebas
+### Alcance y tipos de pruebas
 
 #### Objetivo principal
 Ejecutar pruebas continuas durante el desarrollo del proyecto, incluyendo pruebas manuales y automatizadas sobre las funcionalidades core, verificando la calidad, disponibilidad, rendimiento y correctitud de la aplicación para cumplir con los objetivos de negocio y requisitos no funcionales establecidos.
