@@ -50,12 +50,6 @@
 - **Arquitectura:** A-05, A-06, A-09  
 **Total Should = 11 historias (pts = 68)**
 
-### Could (C)
-- Ninguna identificada en este prototipo.  
-
-### Won’t (W)
-- Tiempo real estricto, notificaciones push, offline, integraciones AWS.  
-
 ---
 
 ## Capacidad del grupo
