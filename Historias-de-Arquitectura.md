@@ -1,14 +1,16 @@
 ## Backlog de Historias de Arquitectura
 
-| ID   | Épica | Tipo | Historia (Arquitectura) | Criterios de aceptación | Pri | Pts |
-|------|-------|------|--------------------------|--------------------------|-----|-----|
-| A-01 | E8    | A    | **SLA disponibilidad**: definir y cumplir 99.95% mensual. | Dado el SLA, Cuando se monitorea uptime, Entonces disponibilidad mensual ≥99.95%. | M | 3 |
-| A-02 | E8    | A    | **Desempeño consultas**: garantizar P95 ≤2s en inventario/búsqueda. | Dado test de carga de 100 req/min, Cuando se mide, Entonces P95 ≤2s. | M | 8 |
-| A-03 | E8    | A    | **Throughput campañas**: soportar ≥400 pedidos/min en pico. | Dado escenario pico de 30 min, Cuando se mide, Entonces tasa éxito ≥99%. | M | 13 |
-| A-04 | E7    | A    | **CI/CD**: pipeline con lint, unit, integration, e2e web smoke. | Dado PR, Cuando corre pipeline, Entonces tiempo total ≤10 min y gates verdes. | M | 8 |
-| A-05 | E7    | A    | **Logging y métricas básicas**: app logs + contadores de requests/errores. | Dado endpoint, Cuando monitoreo, Entonces veo métricas y logs consultables. | S | 5 |
-| A-06 | E8    | A    | **Rollback rápido**: ejecutar rollback en ≤5 min. | Dado release fallido, Cuando se detecta, Entonces rollback manual ≤5 min. | S | 8 |
-| A-07 | E8    | A    | **Validación de lotes (integridad)**: asegurar reglas server-side. | Dado esquema, Cuando registro lote, Entonces bloquea campos obligatorios faltantes. | M | 3 |
-| A-08 | E7    | A    | **Monitoreo tiempos de respuesta**: instrumentar métricas de latencia P95. | Dado test de carga, Cuando ejecuto, Entonces métricas visibles en panel y P95 ≤2s. | M | 5 |
-| A-09 | E7    | A    | **Gestión de logs centralizados**: unificar logs de API, frontend y DB. | Dado error 5xx, Cuando consulto logs, Entonces encuentro traza en ≤1 min. | S | 8 |
-| A-10 | E8    | A    | **Pruebas de regresión en pipeline**: unitarias + integración en cada merge. | Dado PR, Cuando se ejecuta pipeline, Entonces pruebas completan en <10 min y bloquean defectos críticos. | M | 8 |
+
+ID | Épica | Tipo | Historia (Arquitectura) | Criterios de aceptación | Pri | Pts
+-- | -- | -- | -- | -- | -- | --
+A-01 | E8 | A | **SLA disponibilidad**: Como usuario de compras, quiero que la plataforma web tenga una disponibilidad mínima del 99.95% mensual, para garantizar acceso continuo a pedidos críticos. | Dado el monitoreo continuo, Cuando se mide la disponibilidad mensual, Entonces el uptime es ≥99.95% (máximo 26.4 min downtime/mes). | M | 3
+A-02 | E8 | A | **Desempeño consultas**: Como cliente institucional, quiero que las consultas de inventario respondan en percentil 95 ≤2s, para tomar decisiones rápidas sobre disponibilidad. | Dado test de carga de 100 req/min durante 10 min, Cuando se miden los tiempos de respuesta, Entonces P95 ≤2s en consultas de inventario y búsqueda. | M | 8
+A-03 | E8 | A | **Throughput campañas**: Como responsable de compras, quiero que el sistema procese ≥400 pedidos/min en picos de demanda, para atender campañas sanitarias sin rechazar pedidos. | Dado escenario de pico de 30 min con carga masiva, Cuando se mide el throughput, Entonces proceso ≥400 pedidos/min con tasa éxito ≥99%. | M | 13
+A-04 | E7 | A | **Pipeline CI/CD**: Como equipo de desarrollo, quiero que el pipeline complete en ≤10 min con todas las validaciones, para acelerar entregas manteniendo calidad. | Dado un PR con cambios, Cuando corre el pipeline (lint + unit + integration + e2e), Entonces tiempo total ≤10 min y todos los gates están verdes. | M | 8
+A-05 | E7 | A | **Logging y métricas**: Como administrador, quiero visualizar logs estructurados y métricas de requests/errores, para monitorear el sistema y resolver incidentes rápidamente. | Dado cualquier endpoint en ejecución, Cuando monitoreo el sistema, Entonces veo métricas de requests/errores y logs consultables en tiempo real. | S | 5
+A-06 | E8 | A | **Rollback rápido**: Como sistema, quiero que los despliegues de versiones defectuosas se reviertan en ≤5 min, para minimizar impacto en operaciones críticas. | Dado un release fallido detectado, Cuando se ejecuta procedimiento de rollback, Entonces el sistema revierte a versión estable en ≤5 min. | S | 8
+A-07 | E8 | A | **Validación server-side**: Como encargado de almacén, quiero que el sistema valide campos obligatorios de lotes en el servidor, para prevenir errores de inventario. | Dado esquema de validación definido, Cuando usuario registra lote, Entonces sistema bloquea guardado si faltan campos obligatorios. | M | 3
+A-08 | E7 | A | **Instrumentación latencia**: Como administrador, quiero visualizar métricas de latencia P95 en un panel, para monitorear cumplimiento de SLA de performance. | Dado test de carga en endpoints críticos, Cuando ejecuto mediciones, Entonces métricas P95 son visibles en panel y alertan si superan 2s. | M | 5
+A-09 | E7 | A |**Logs centralizados**: Como administrador, quiero consultar logs unificados de API, frontend y DB, para encontrar trazas completas en troubleshooting. | Dado error 5xx en cualquier componente, Cuando consulto logs centralizados, Entonces encuentro traza completa correlacionada en ≤1 min. | S | 8
+A-10 | E8 | A | **Regresión automática**: Como equipo de desarrollo, quiero que las pruebas de regresión se ejecuten automáticamente en cada merge, para prevenir defectos críticos en producción. | Dado PR listo para merge, Cuando pipeline ejecuta pruebas unitarias + integración, Entonces completan en <10 min y bloquean merge si hay defectos críticos. | M | 8
+
