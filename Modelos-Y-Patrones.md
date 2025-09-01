@@ -16,6 +16,7 @@ Las llamadas síncronas aplican Timeouts y Retries, tácticas que refuerzan conf
 <img width="1162" height="699" alt="image" src="https://github.com/user-attachments/assets/67d1d4b1-2498-4c6a-ada6-9869f3fa8b04" />
 El diagrama de información refleja el flujo principal de la aplicación durante una compra y sigue lo que la literatura propone para esta vista al mostrar cómo los servicios intercambian información sin entrar en detalles tecnológicos. El BFF funciona como fachada y orquestador, centralizando las solicitudes del usuario y coordinando las llamadas a los distintos dominios. Los servicios de Catálogo e Inventario son consultados de forma síncrona para responder de inmediato con datos de productos y disponibilidad, mientras que las interacciones con Compras y Envíos se realizan de manera asíncrona siguiendo un esquema de event-driven communication, lo que evita bloqueos y permite que procesos largos avancen en paralelo.
 
+
 En este diseño también se aplica el patrón CQRS, ya que las consultas rápidas se separan de las operaciones que modifican el estado del sistema. Estos patrones favorecen los ASR porque la disponibilidad mejora al desacoplar los servicios y aislar fallas, el desempeño se sostiene al garantizar respuestas rápidas en las consultas críticas, la escalabilidad se logra al permitir que Compras y Envíos procesen picos de carga de forma independiente y la confiabilidad se refuerza manteniendo ownership claro de la información en cada servicio y reduciendo riesgos de inconsistencia.
 
 
