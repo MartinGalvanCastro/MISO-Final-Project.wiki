@@ -1,51 +1,53 @@
 # Escenarios de Calidad de Arquitectura ASR
 
-## Escenario A-01.1: Falla de Infraestructura en Horario Crítico
-| Elemento | Descripción |
-|----------|-------------|
-| Fuente de Estímulo | Servidor principal de aplicación |
-| Estímulo| Falla de hardware durante horario pico (9:00-11:00 AM) |
-| Artefacto | Plataforma web completa de MediSupply |
-| Entorno | 200 usuarios activos procesando pedidos urgentes |
-| Respuesta | Failover automático a servidor secundario |
-| Medida de Respuesta | Downtime ≤ 26.4 minutos/mes, recuperación ≤ 3 minutos |
-| Validación ASR | Monitoreo continuo demuestra uptime ≥ 99.95% mensual |
+## Escenarios Disponibilidad:
+Escenario A-01.1 (Corrección): Falla en Microservicio por Cambio de Código en horario critico
+
+| Elemento              | Descripción                                                                 |
+|-----------------------|-----------------------------------------------------------------------------|
+| **Fuente de Estímulo**| Equipo de desarrollo                                                        |
+| **Estímulo**          | Despliegue de un cambio de código provoca que un contenedor del microservicio falle |
+| **Artefacto**         | Microservicio de MediSupply                                                 |
+| **Ambiente**          | Operación normal en horario pico (9:00–11:00 AM) con 200 usuarios activos   |
+| **Respuesta**         | El sistema detecta el fallo, retira el contenedor defectuoso y lanza automáticamente una nueva instancia saludable del microservicio. El tráfico continúa dirigiéndose a instancias disponibles. |
+| **Medida de Respuesta** | Tiempo de restauración ≤ 3 minutos; pérdida de solicitudes ≤ 0.1% durante la transición |
+| **Validación ASR**    | Prueba de inyección de fallas demuestra que ante un despliegue erróneo, el sistema reemplaza el contenedor defectuoso en ≤ 3 min y mantiene disponibilidad ≥ 99.95% mensual |
+
+| Elemento              | Descripción                                                                 |
+|-----------------------|-----------------------------------------------------------------------------|
+| **Fuente de Estímulo**| Equipo DevOps                                                    |
+| **Estímulo**          | Ejecución de despliegue de parche crítico de seguridad                      |
+| **Artefacto**         | Plataforma completa (web + móvil + API)                                     |
+| **Ambiente**          | Mantenimiento programado en baja concurrencia (martes 3:00 AM, ≤ 50 usuarios activos) |
+| **Respuesta**         | El sistema de monitoreo detecta incrementos anómalos en latencia o error rate durante el despliegue en paralelo (*blue-green*). |
+| **Medida de Respuesta** | Tiempo de detección ≤ 60 segundos; precisión ≥ 95%; sin falsos negativos en pruebas controladas |
+| **Validación ASR**    | Ensayos de despliegue demuestran detección de anomalías en ≤ 1 min con ≥ 95% de precisión |
 
 
-## Escenario A-01.2: Mantenimiento Programado Crítico
-| Elemento | Descripción |
-|----------|-------------|
-| Fuente de Estímulo | Equipo DevOps |
-| Estímulo| Despliegue de parche crítico de seguridad |
-| Artefacto | Toda la infraestructura (web + móvil + API) |
-| Entorno | Martes 3:00 AM, baja concurrencia (≤ 50 usuarios) |
-| Respuesta | Despliegue blue-green sin interrupción |
-| Medida de Respuesta | Interrupción ≤ 30 segundos, sin pérdida de sesiones activas |
-| Validación ASR | Contribuye < 1 minuto al budget mensual de downtime |
-
-
+## Escenarios Desempeño
 ## Escenario A-02.1: Consulta Inventario en Carga Normal
-| Elemento | Descripción |
-|----------|-------------|
-| Fuente de Estímulo | Usuario web (analista de compras) |
-| Estímulo| Búsqueda con filtros: producto + bodega + fechas |
-| Artefacto | Módulo de consulta de inventario (W-03) |
-| Entorno | 100 requests/min, base datos con 50,000 productos |
-| Respuesta | Query a BD, aplicación de filtros, renderizado de resultados |
-| Medida de Respuesta | P95 ≤ 2s, resultados exactos y ordenables |
-| Validación ASR | Test de carga automático confirma P95 bajo 2s |
+| Elemento              | Descripción                                                                 |
+|-----------------------|-----------------------------------------------------------------------------|
+| **Fuente de Estímulo**| Usuario web (analista de compras)                                           |
+| **Estímulo**          | Búsqueda con filtros: producto + bodega + fechas                           |
+| **Artefacto**         | Módulo de consulta de inventario (W-03)                                    |
+| **Ambiente**          | Operación normal, 100 requests/min, base de datos con 50,000 productos     |
+| **Respuesta**         | El sistema procesa la consulta aplicando filtros y devuelve la lista de resultados |
+| **Medida de Respuesta** | P95 ≤ 2 segundos para la entrega de resultados; desviación estándar ≤ 0.5s |
+| **Validación ASR**    | Test de carga automatizado confirma P95 ≤ 2s en consultas de inventario     |
+
 
 
 ## Escenario A-02.2: Búsqueda de Catálogo Móvil
-| Elemento | Descripción |
-|----------|-------------|
-| Fuente de Estímulo | Cliente móvil |
-| Estímulo| Búsqueda con filtros simples en catálogo (M-04) |
-| Artefacto | API de búsqueda de productos |
-| Entorno | 50 búsquedas concurrentes, conexión 4G |
-| Respuesta | Consulta optimizada con paginación y cache |
-| Medida de Respuesta | Respuesta ≤ 2s, resultados relevantes |
-| Validación ASR | Métricas de APM muestran P95 consistente |
+| Elemento              | Descripción                                                                 |
+|-----------------------|-----------------------------------------------------------------------------|
+| **Fuente de Estímulo**| Cliente móvil                                                               |
+| **Estímulo**          | Búsqueda con filtros simples en catálogo (M-04)                             |
+| **Artefacto**         | API de búsqueda de productos                                                |
+| **Ambiente**          | 50 búsquedas concurrentes desde red 4G                                      |
+| **Respuesta**         | El sistema procesa la consulta y retorna los resultados en páginas (paginación con cache) |
+| **Medida de Respuesta** | Tiempo de respuesta ≤ 2 segundos (P95); jitter ≤ 200 ms                    |
+| **Validación ASR**    | Métricas de APM confirman P95 ≤ 2s bajo condiciones de prueba   
 
 
 ## Escenario A-03.1: Pico de Demanda por Emergencia Sanitaria
