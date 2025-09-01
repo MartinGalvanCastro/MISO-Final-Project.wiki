@@ -4,7 +4,7 @@
 Validación de Auto-escalado Horizontal para Procesamiento de Pedidos en Emergencia Sanitaria
 
 ## **Propósito del Experimento**
-Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 pedidos/min en menos de 2 minutos durante una emergencia sanitaria, manteniendo latencia de respuesta aceptable. El punto de sensibilidad a experimentar es la capacidad del sistema de detectar incremento de carga y activar mecanismos de escalado horizontal automático.
+Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 pedidos/min en menos de 2 minutos durante una emergencia sanitaria.
 
 ## **Resultados Esperados**
 - Métricas de throughput: incremento sostenido de 100 a 400 pedidos/min
