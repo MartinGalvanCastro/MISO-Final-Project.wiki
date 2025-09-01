@@ -19,13 +19,8 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 - Plataforma serverless (AWS Lambda/Azure Functions/Google Cloud Functions)
 - Framework serverless (Serverless Framework o AWS SAM)
 - CloudWatch/Azure Monitor para monitoreo
-- K6 o Artillery para pruebas de carga
+- Locus para pruebas de carga
 - PostgreSQL serverless (Aurora/Azure SQL/Cloud SQL)
-
-**Hardware:**
-- Computadora local para desarrollo (8GB RAM mínimo)
-- Cuenta de cloud provider con límites suficientes
-- Conexión a internet estable
 
 **Librerías:**
 - FastAPI con uvicorn workers
@@ -60,10 +55,6 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 
 ### **Punto de Sensibilidad**
 El auto-escalado horizontal de microservicios puede sostener un incremento de carga de 4x (100→400 pedidos/min) en menos de 2 minutos sin degradación significativa de performance.
-
-### **Historia de Arquitectura Asociada**
-W-05: Crear pedido con validación de stock
-M-02: Crear pedido ligero desde catálogo móvil
 
 ### **Nivel de Incertidumbre**
 **MEDIO** - Existe incertidumbre sobre:
