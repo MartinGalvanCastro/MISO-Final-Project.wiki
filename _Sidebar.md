@@ -44,4 +44,4 @@
 
 ## Semana 4
 * [Modelos de Arquitectura y Patrones Detallados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-Y-Patrones)
-* [Experimento] (https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-1)
+* [Experimento](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-1)
