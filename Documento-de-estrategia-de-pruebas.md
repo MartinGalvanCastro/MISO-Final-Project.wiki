@@ -108,8 +108,6 @@ Se adopta el modelo piramidal de automatización, donde la mayor parte del esfue
 
 #### Distribución complementaria por tipo de prueba
 
-Además de la pirámide por nivel, el esfuerzo se distribuye considerando **tipos de prueba** para cubrir aspectos funcionales y no funcionales:
-
 | Tipo de prueba     | % Esfuerzo | Horas Totales | Horas por Tester | Herramientas                |
 |--------------------|------------|---------------|------------------|-----------------------------|
 | Funcionales (web/móvil) | 30% | 19 h | 4.75 h | Playwright, Detox |
@@ -122,5 +120,4 @@ Además de la pirámide por nivel, el esfuerzo se distribuye considerando **tipo
 | Accesibilidad (a11y)| 2% | 1 h  | 0.25 h | axe-core, Lighthouse |
 | **TOTAL**          | **100%** | **64 h** | **16 h** | - |
 
-> Esta distribución complementa el modelo piramidal, asegurando que además de cubrir pruebas unitarias, integración y E2E, se dedique esfuerzo explícito a **rendimiento, seguridad, usabilidad, accesibilidad e internacionalización**, en línea con los objetivos de calidad del proyecto.
 
