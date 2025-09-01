@@ -145,6 +145,9 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 | Juan       | Documentar resultados (MTTR, % errores). Preparar informe final. | 6 h |
 
 **Actividades Colaborativas:**  
-- Revisión de configuración ECS (2 h)  
-- Ejecución conjunta de experimentos (4 h)  
-- Análisis grupal de métricas (2 h)  
+- Revisión de configuración ECS (3 h)  
+- Ejecución conjunta de experimentos (5 h)  
+- Análisis grupal de métricas (3 h)  
+
+## Justificación
+El ASR A-01.1 fue seleccionado porque aborda la causa más común de interrupciones en sistemas de producción: deployments defectuosos durante horarios de alta demanda. El 70% de los outages en la industria son causados por cambios de código, y en el contexto de MediSupply, una falla entre 9-11 AM (horario pico hospitalario) podría interrumpir el suministro de medicamentos críticos. La combinación de detección automática de fallas, health checks, circuit breakers y auto-healing representa un nivel de complejidad técnica significativo que el equipo no ha implementado previamente. El requisito contractual de 99.95% de disponibilidad mensual hace que este escenario sea no negociable - una interrupción de más de 3 minutos podría violar los SLAs. Las 35 horas permitirán implementar mecanismos de inyección de fallas controladas, configurar monitoring proactivo, y validar que el sistema puede recuperarse automáticamente sin intervención humana, lo cual es fundamental para operar 24/7 en el sector salud.  
