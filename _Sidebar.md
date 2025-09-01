@@ -40,3 +40,8 @@
   * [Framework Componente Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework#framework-para-el-componente-web)
   * [Framework Componente Movil](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework#framework-para-el-componente-m%C3%B3vil)
   * [Ambientes Cloud](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Definicion-de-Framework#ambiente-cloud-para-backend-y-herramientas-para-test)
+
+
+## Semana 4
+* [Modelos de Arquitectura y Patrones Detallados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-Y-Patrones)
+* [Experimento] (https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-1)
