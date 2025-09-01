@@ -105,3 +105,22 @@ Se adopta el modelo piramidal de automatización, donde la mayor parte del esfue
 | 6-7 | Pruebas E2E Móvil (Detox) y aceptación | 8 h | 2 h | E2E (15%) |
 | 8 | Validación CI/CD (pipelines automáticos) | 8 h | 2 h | Soporte transversal |
 | TOTAL | - | 64 h | 16 h | - |
+
+#### Distribución complementaria por tipo de prueba
+
+Además de la pirámide por nivel, el esfuerzo se distribuye considerando **tipos de prueba** para cubrir aspectos funcionales y no funcionales:
+
+| Tipo de prueba     | % Esfuerzo | Horas Totales | Horas por Tester | Herramientas                |
+|--------------------|------------|---------------|------------------|-----------------------------|
+| Funcionales (web/móvil) | 30% | 19 h | 4.75 h | Playwright, Detox |
+| Unitarias          | 25% | 16 h | 4.0 h | Pytest, Jest        |
+| Integración (API)  | 15% | 10 h | 2.5 h | Playwright API       |
+| Rendimiento        | 10% | 6.5 h | 1.6 h | k6                   |
+| Seguridad (OWASP/DAST) | 8% | 5 h | 1.25 h | OWASP ZAP, checklist |
+| Usabilidad (UX)    | 6%  | 4 h  | 1.0 h | Heurísticas, tests manuales |
+| i18n/L10n          | 4%  | 2.5 h| 0.6 h | Fixtures i18n, linters |
+| Accesibilidad (a11y)| 2% | 1 h  | 0.25 h | axe-core, Lighthouse |
+| **TOTAL**          | **100%** | **64 h** | **16 h** | - |
+
+> Esta distribución complementa el modelo piramidal, asegurando que además de cubrir pruebas unitarias, integración y E2E, se dedique esfuerzo explícito a **rendimiento, seguridad, usabilidad, accesibilidad e internacionalización**, en línea con los objetivos de calidad del proyecto.
+
