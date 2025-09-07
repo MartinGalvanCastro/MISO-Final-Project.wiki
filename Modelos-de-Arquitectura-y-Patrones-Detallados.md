@@ -20,24 +20,32 @@ Para la vista funcional tipo C&C, el equipo desarrollo 3 diagramas para mantener
 - Aplicamos CQRS para operaciones computacionalmente costosas: generación de reportes de ventas, optimización de rutas de entrega, y planificación de rutas de visitas. Estas operaciones se manejan mediante comandos asincrónicos procesados en background con notificaciones webhook al completarse. Los usuarios reciben un requestId inmediato y notificación en tiempo real al finalizar, evitando interfaces bloqueadas y timeouts. Esta aproximación es superior al polling (ineficiente) y RPC sincrónico (bloquea UI por 30+ segundos) proporcionando experiencia de usuario no bloqueante y procesamiento escalable. Esto se puede ver en los microservicios que tienen adentro algún módulo de procesamiento, que está encargado de ser listener de los diferentes eventos o comandos y hacer handler de estos.
 
 # Vista de Despliegue:
+<img width="1176" height="1125" alt="image" src="https://github.com/user-attachments/assets/2dac15f8-344f-4061-ba31-45a6e331f9ab" />
 
-## Descripción de la vista
+## Explicación del Despliegue:
+Nuestro despliegue utiliza ECS Fargate para ejecutar contenedores sin servidor, donde cada microservicio y BFF se despliega como un servicio independiente distribuido automáticamente en múltiples zonas de disponibilidad para garantizar alta disponibilidad. ECS Service Connect maneja automáticamente el registro en CloudMap y la comunicación entre servicios a través de la service mesh, mientras que el External ALB enruta el tráfico externo hacia los BFFs apropiados usando reglas basadas en paths. Para el almacenamiento utilizamos RDS PostgreSQL como base de datos única compartida, priorizando la simplicidad operacional y el conocimiento existente del equipo considerando las restricciones de tiempo (16 semanas) y recursos (4 personas), aprovechando las capacidades ACID para transacciones críticas de pedidos e inventario, complementado por S3 para archivos estáticos como reportes de vendedores. El auto-scaling se basa en métricas combinadas de CPU (>70%), memoria (>80%) y número de mensajes en colas SQS (target de 5-10 mensajes por instancia) para servicios que procesan mensajes asíncronos, asegurando respuesta óptima durante picos operacionales. Las actualizaciones se realizan mediante blue-green deployments que permiten validación completa del nuevo entorno antes del switch de tráfico, garantizando despliegues sin riesgo para las operaciones críticas de la cadena de suministro médico.
 
-## Estilos de arquitectura usados
-
-## Tácticas de arquitectura usada
-
-## Patrones detallados 
-
+## Decisiones de Arquitectura
+- Usamos service mesh (Con ECS Service Connect) porque proporciona disponibilidad y modificabilidad automática al gestionar la comunicación entre microservicios sin código personalizado, permitiendo cambios en los servicios de MediSupply o algoritmos que implementan, y podemos garantizar que se realizan los cambios en el tiempo requerido por MediSupply (Ej: Algoritmos de compras en menos de 30 horas/persona). El tradeoff es mayor complejidad operacional y latencia adicional por el proxy, pero es aceptable dado que MediSupply necesita 99.95% de disponibilidad para operaciones médicas críticas.
+-  Usamos el patrón sidecar (Con ECS Service Connect) porque mejora disponibilidad y modificabilidad al aislar la lógica de comunicación del código de aplicación, facilitando actualizaciones de políticas de tráfico sin redeployar servicios. El tradeoff es degradación del rendimiento por latencia adicional del proxy, pero es aceptable considerando que MediSupply tiene objetivos de <2 segundos para operaciones críticas, dejando margen suficiente para esta sobrecarga.
+- Usamos arquitectura multi-tier porque proporciona escalabilidad y modificabilidad al permitir que cada capa (BFF, microservicios, datos) escale independientemente según la demanda proyectada del 12% anual en pedidos. El tradeoff es mayor latencia por múltiples saltos de red, pero es aceptable dado el objetivo de <2 segundos para operaciones críticas.
+- Usamos load balancing porque proporciona disponibilidad y escalabilidad distribuyendo tráfico entre múltiples instancias, crítico para atender 800+ hospitales sin interrupciones. El tradeoff es degradación del rendimiento por latencia adicional del balanceador (~2-10ms por request), pero es aceptable considerando que MediSupply tiene objetivos de <2 segundos para operaciones críticas, proporcionando margen suficiente para esta sobrecarga.
+- Usamos AWS Cognito porque garantiza seguridad y confidencialidad con autenticación centralizada para cumplir regulaciones médicas (FDA, EMA, INVIMA) en 4 países. El tradeoff es dependencia de servicio externo y posible vendor lock-in, pero es aceptable dado que MediSupply requiere cumplimiento regulatorio estricto para operar legalmente.
+- Usamos service discovery porque mejora modificabilidad y disponibilidad al permitir que servicios se encuentren automáticamente sin configuración manual, facilitando cambios en la red de 25 centros de distribución. El tradeoff es latencia de DNS y eventual consistency, pero es aceptable dado que MediSupply prioriza flexibilidad operacional sobre microsegundos de latencia.
+-  Usamos API Gateway porque proporciona seguridad y escalabilidad como punto de entrada único para 150 representantes comerciales y clientes institucionales. El tradeoff es single point of failure potencial, pero es mitigable con multi-AZ deployment y aceptable dado que centraliza políticas de seguridad críticas.
 
 # Vista de Información
 
-## Descripción de la vista
+## Modelo de Datos:
+<img width="3840" height="3563" alt="Untitled diagram _ Mermaid Chart-2025-09-07-165840" src="https://github.com/user-attachments/assets/cb59386f-27fa-41cc-aeea-23be35b28f0c" />
 
-## Estilos de arquitectura usados
+### Explicacion:
+El modelo de datos de MediSupply implementa microservicios distribuidos donde cada servicio gestiona entidades especializadas siguiendo principios de DDD  para crear contextos delimitados por capacidades de negocio específicas. Dividimos las tablas de esta forma porque cada servicio representa un dominio distinto con responsabilidades claras: CatalogoProductos centraliza productos y proveedores como fuente única de verdad para los products evitando inconsistencias en datos maestros, Inventario controla la realidad física del stock, Clientes gestiona instituciones médicas con validación regulatoria independiente, Vendedores maneja la informacion de losrepresentantes, Ordenes orquesta el ciclo completo de pedidos con gestión de estados transaccionales, y Entregas coordina logística de las entregas. Esta separación permite que cada equipo desarrolle su dominio independientemente, escale según demanda específica, y evolucione sin afectar otros servicios.
 
-## Tácticas de arquitectura usada
+Las referencias externas son UUIDs sin claves foráneas que conectan servicios manteniendo autonomía evolutiva, donde cada servicio valida integridad mediante APIs en lugar de restricciones de base de datos, permitiendo despliegue y escalado independiente sin dependencias transaccionales entre servicios. Implementamos desnormalización copiando datos críticos (cliente_razon_social en órdenes, producto_sku en ítems) directamente en entidades consumidoras para evitar llamadas entre servicios durante consultas frecuentes, sacrificando normalización por rendimiento en operaciones que deben responder en menos de 2 segundos. PRODUCTO_CACHE actúa como vista materializada en Inventario que se sincroniza automáticamente con eventos ProductCreated/Updated del catálogo, garantizando búsquedas de inventario sub-segundo sin dependencias externas y eliminando puntos de falla durante operaciones críticas como validación de stock en tiempo real para creación de órdenes.
 
 ## Patrones detallados 
 
 # Patrones Detallados de los componentes
+
+Dentro de cada microservicio identificado en la arquitectura, 
