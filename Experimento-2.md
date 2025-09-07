@@ -65,10 +65,10 @@ Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedor
 ## Hipótesis de Diseño  
 
 **Punto de Sensibilidad**  
-ECS, configurado con health checks y circuit breaker, puede manejar un despliegue fallido aislando la tarea defectuosa y manteniendo el servicio con la otra tarea activa.
+ECS, configurado con health checks y Blue-Green deplyments, puede manejar un despliegue fallido aislando los contenedores defectuosos y manteniendo el servicio con los otros contenedores activos.
 
 **Nivel de Incertidumbre**  
-Medio — se desconoce el tiempo real de detección de falla y rollback bajo carga real (200 usuarios).
+Medio — se desconoce el tiempo real de detección de falla y rollback bajo carga real (400 usuarios).
 
 ---
 
@@ -126,9 +126,9 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 ## Tecnología Asociada  
 
 - **Lenguaje:** Python 3.12 (FastAPI + Uvicorn)  
-- **Base de datos:** PostgreSQL (Aurora o RDS)  
+- **Base de datos:** PostgreSQL  
 - **Despliegue:** AWS ECS (Fargate), ALB, CloudWatch  
-- **Herramientas:** Locust (pruebas de carga), Pytest (validación)  
+- **Herramientas:** Locust (pruebas de carga)
 
 ---
 
@@ -136,10 +136,10 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 
 | Integrante | Tareas | Esfuerzo Estimado |
 |------------|--------|--------------------|
-| Andrés     | Configurar ECS Service (min/maxPercent, circuit breaker). Implementar health check `/ready`. | 6 h |
-| Diego      | Desarrollar prueba de despliegue con falla (imagen rota). Ejecutar pruebas de carga. | 6 h |
-| Martín     | Monitoreo en CloudWatch (RPS, errores, TargetHealth). Ajuste de parámetros de ALB. | 6 h |
-| Juan       | Documentar resultados (MTTR, % errores). Preparar informe final. | 6 h |
+| Andrés     | Configurar ECS Service (min/maxPercent). Implementar health check `/ready`. | 5 h |
+| Diego      | Desarrollar prueba de despliegue con falla (imagen rota). Ejecutar pruebas de carga. | 5 h |
+| Martín     | Monitoreo en CloudWatch (RPS, errores, TargetHealth). Ajuste de parámetros de ALB. | 5 h |
+| Juan       | Documentar resultados (MTTR, % errores). Preparar informe final. | 5 h |
 
 **Actividades Colaborativas:**  
 - Revisión de configuración ECS (3 h)  
