@@ -154,7 +154,6 @@ El escalado horizontal del **Ordenes Service** puede sostener un incremento de c
 ## **Configuración de Experimento Aislado**
 Para garantizar que el experimento se ejecute en aislamiento, enfocándose únicamente en Ordenes Service:
 
-1. **VPC dedicada** para el experimento con subnets privadas
 2. **ECS Cluster separado** exclusivo para Ordenes Service e Inventario Service
 3. **RDS instance temporal** con datos de prueba representativos para órdenes e inventario
 4. **SQS queue dedicada** para eventos "Orden Creada" del experimento
