@@ -141,10 +141,10 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 
 | Integrante | Tareas a Realizar | Esfuerzo Estimado |
 |------------|------------------|-------------------|
-| **Andrés** | • Investigar y configurar plataforma serverless óptima<br/>• Configurar Infrastructure as Code (Serverless Framework/SAM)<br/>• Implementar monitoring y métricas cloud-native | 10 horas |
-| **Diego** | • Desarrollar Order Processing Function con optimizaciones<br/>• Implementar connection pooling para BD serverless<br/>• Configurar provisioned concurrency para funciones críticas | 10 horas |
-| **Martín** | • Configurar API Gateway con rate limiting<br/>• Desarrollar Inventory Function con cache estratégico<br/>• Optimizar cold start performance | 10 horas |
-| **Juan** | • Crear scripts de carga específicos para serverless<br/>• Implementar scenarios de 100→400 requests/min<br/>• Analizar métricas de cold start y costs | 10 horas |
+| **Andrés** | • Investigar y configurar ECS óptimo<br/>• Configurar Infrastructure as Code (Terraform/CDK)<br/>• Implementar monitoring y métricas cloud-native | 10 horas |
+| **Diego** | • Desarrollar Order Processing Service con optimizaciones<br/>• Implementar connection pooling para BD<br/>• Configurar escalado mínimo de contenedores críticos | 10 horas |
+| **Martín** | • Configurar API Gateway con rate limiting<br/>• Desarrollar Inventory Service con cache estratégico<br/>• Optimizar performance de arranque de contenedores | 10 horas |
+| **Juan** | • Crear scripts de carga específicos para ECS<br/>• Implementar escenarios de 100→400 requests/min<br/>• Analizar métricas de escalado y costos | 10 horas |
 
 ### **Actividades Colaborativas:**
 - **Reunión de selección de tecnología** (2 horas): Evaluar AWS Lambda vs Azure Functions vs Google Cloud Functions
