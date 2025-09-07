@@ -141,13 +141,13 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 
 | Integrante | Tareas a Realizar | Esfuerzo Estimado |
 |------------|------------------|-------------------|
-| **Andrés** | • Investigar y configurar ECS óptimo<br/>• Configurar Infrastructure as Code (Terraform/CDK)<br/>• Implementar monitoring y métricas cloud-native | 10 horas |
-| **Diego** | • Desarrollar Order Processing Service con optimizaciones<br/>• Implementar connection pooling para BD<br/>• Configurar escalado mínimo de contenedores críticos | 10 horas |
-| **Martín** | • Configurar API Gateway con rate limiting<br/>• Desarrollar Inventory Service con cache estratégico<br/>• Optimizar performance de arranque de contenedores | 10 horas |
-| **Juan** | • Crear scripts de carga específicos para ECS<br/>• Implementar escenarios de 100→400 requests/min<br/>• Analizar métricas de escalado y costos | 10 horas |
+| **Andrés** | • Investigar y configurar ECS óptimo<br/>• Configurar Infrastructure as Code (Terraform/CDK)<br/>• Implementar monitoring y métricas cloud-native | 5 horas |
+| **Diego** | • Desarrollar Order Processing Service con optimizaciones<br/>• Implementar connection pooling para BD<br/>• Configurar escalado mínimo de contenedores críticos | 5 horas |
+| **Martín** | • Configurar API Gateway con rate limiting<br/>• Desarrollar Inventory Service con cache estratégico<br/>• Optimizar performance de arranque de contenedores | 5 horas |
+| **Juan** | • Crear scripts de carga específicos para ECS<br/>• Implementar escenarios de 100→400 requests/min<br/>• Analizar métricas de escalado y costos | 5 horas |
 
 ### **Actividades Colaborativas:**
-- **Reunión de selección de tecnología** (2 horas): Evaluar AWS Lambda vs Azure Functions vs Google Cloud Functions
+- **Reunión de selección de tecnología** (2 horas): Evaluar ECS, framework de desarrollo y demás tecnologías a considerar
 - **Integración y deployment** (4 horas): Validar funcionamiento conjunto en cloud
 
 ## **Justificación**
