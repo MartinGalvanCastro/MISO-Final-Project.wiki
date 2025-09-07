@@ -38,7 +38,7 @@ Nuestro despliegue utiliza ECS Fargate para ejecutar contenedores sin servidor, 
 # Vista de Información
 
 ## Modelo de Datos:
-<img width="3840" height="1200" alt="Untitled diagram _ Mermaid Chart-2025-09-07-165840" src="https://github.com/user-attachments/assets/cb59386f-27fa-41cc-aeea-23be35b28f0c" />
+<img width="3540" height="1000" alt="Untitled diagram _ Mermaid Chart-2025-09-07-165840" src="https://github.com/user-attachments/assets/cb59386f-27fa-41cc-aeea-23be35b28f0c" />
 
 ### Explicacion:
 El modelo de datos de MediSupply implementa microservicios distribuidos donde cada servicio gestiona entidades especializadas siguiendo principios de DDD  para crear contextos delimitados por capacidades de negocio específicas. Dividimos las tablas de esta forma porque cada servicio representa un dominio distinto con responsabilidades claras: CatalogoProductos centraliza productos y proveedores como fuente única de verdad para los products evitando inconsistencias en datos maestros, Inventario controla la realidad física del stock, Clientes gestiona instituciones médicas con validación regulatoria independiente, Vendedores maneja la informacion de losrepresentantes, Ordenes orquesta el ciclo completo de pedidos con gestión de estados transaccionales, y Entregas coordina logística de las entregas. Esta separación permite que cada equipo desarrolle su dominio independientemente, escale según demanda específica, y evolucione sin afectar otros servicios.
