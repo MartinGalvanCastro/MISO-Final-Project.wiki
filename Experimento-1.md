@@ -62,19 +62,19 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 
 ## **Estilos de Arquitectura Asociados al Experimento**
 
-**Serverless Microservices + Event-Driven Architecture**
+**Microservicios en Contenedores + Event-Driven Architecture**
 
 ### **Análisis**
 **Atributos que Favorece:**
-- Escalabilidad automática: scaling a cero y hasta miles de instancias
-- Costo-efectividad: pay-per-execution durante picos de demanda
-- Disponibilidad: fault isolation automático entre functions
-- Mantenibilidad: no gestión de infraestructura
+- Escalabilidad automática mediante ECS Auto-Scaling
+- Costo-efectividad: capacidad ajustada dinámicamente
+- Disponibilidad: aislamiento de fallos entre servicios
+- Mantenibilidad: control sobre infraestructura
 
 **Atributos que Desfavorece:**
-- Latencia: cold start penalty (100ms-5s según provider)
-- Observabilidad: debugging distribuido más complejo
-- Vendor lock-in: dependencia de plataforma específica
+- Latencia: arranque de nuevos contenedores (segundos a minutos)
+- Observabilidad: requiere instrumentación consistente
+- Vendor lock-in: dependencia de plataforma cloud
 
 ---
 
