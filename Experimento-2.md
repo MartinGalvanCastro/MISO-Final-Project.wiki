@@ -25,18 +25,16 @@ Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedor
 - Application Load Balancer con health checks  
 - CloudWatch Logs + Metrics  
 - Locust o JMeter (carga)  
-- Pytest (validación)  
 
 **Hardware/Infraestructura:**  
-- 2 tareas activas en ECS Service  
+- 2 contenedores activas en ECS Service  
 - Target Group con health check `/ready`  
-- Conexión estable de internet para pruebas  
 
 **Librerías:**  
 - FastAPI + Uvicorn  
 - SQLAlchemy (DB)  
 - Pydantic  
-- Requests/Locust para pruebas  
+- Locust para pruebas  
 
 ---
 
