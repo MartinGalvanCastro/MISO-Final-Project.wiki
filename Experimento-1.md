@@ -54,10 +54,9 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 El auto-escalado horizontal de microservicios puede sostener un incremento de carga de 4x (100→400 pedidos/min) en menos de 2 minutos sin degradación significativa de performance.
 
 ### **Nivel de Incertidumbre**
-**MEDIO** - Existe incertidumbre sobre:
+**ALTO** - Existe incertidumbre sobre:
 - Tiempo real de cold start de contenedores FastAPI
 - Impacto de connection pooling en PostgreSQL bajo alta concurrencia
-- Efectividad del HPA con métricas personalizadas
 
 ---
 
@@ -122,16 +121,20 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 **Serverless Platform (AWS Lambda/Azure Functions/Google Cloud Functions)** - Auto-escalado nativo, pay-per-execution, gestión automática de infraestructura. Eliminación de cold start mediante provisioned concurrency en funciones críticas.
 
 ### **Bases de Datos**
-**PostgreSQL Serverless (Aurora Serverless/Azure SQL Serverless)** - Escalado automático de compute, pausa automática en baja demanda, connection pooling optimizado para functions.
+**PostgreSQL** - 
 
 ### **Herramientas de Análisis**
-**Cloud Native Monitoring (CloudWatch/Azure Monitor/Cloud Monitoring)** - Métricas integradas de functions, tracing distribuido, alertas automáticas basadas en latencia y errores.
+**CloudWatch** - 
 
 ### **Librerías**
-**FastAPI + Mangum** - Adaptador ASGI para serverless, manteniendo alta performance de FastAPI en environment serverless.
+- **FastAPI** -
+- **Boto3** -
+- SQLAlchemy
+- Pydantic
+
 
 ### **Frameworks de Desarrollo**
-**Serverless Framework o SAM** - Infrastructure as Code, deployment automatizado, gestión de environment variables y secrets.
+**FastAPI**
 
 ---
 
@@ -147,7 +150,6 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 ### **Actividades Colaborativas:**
 - **Reunión de selección de tecnología** (2 horas): Evaluar AWS Lambda vs Azure Functions vs Google Cloud Functions
 - **Integración y deployment** (4 horas): Validar funcionamiento conjunto en cloud
-- **Análisis de costos y performance** (2 horas): Revisar trade-offs serverless vs contenedores
 
 ## **Justificación**
 Seleccionamos el ASR A-03.1 porque representa el mayor riesgo técnico y de negocio del sistema MediSupply. La capacidad de escalar de 100 a 400 pedidos/minuto en menos de 2 minutos durante una emergencia sanitaria es crítica para la supervivencia del negocio y literalmente para salvar vidas. Este escenario combina dos elementos de alta incertidumbre: la adopción de arquitectura serverless (que el equipo no ha probado bajo cargas extremas) y la gestión de picos de demanda 4x superiores a la operación normal. Los cold starts, límites de concurrencia y costos asociados al serverless bajo esta carga son completamente desconocidos para el equipo. Además, el fracaso en este escenario tendría consecuencias catastróficas - hospitales sin suministros durante una crisis de salud pública - lo que hace imperativo validar esta capacidad antes del desarrollo completo. Los 40 horas asignadas permitirán experimentar con diferentes proveedores serverless, configurar provisioned concurrency, implementar circuit breakers y medir el comportamiento real bajo carga sostenida.
