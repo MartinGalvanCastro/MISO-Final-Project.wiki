@@ -12,7 +12,6 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 - Latencia de respuesta: mantenerse ≤ 3 segundos durante el escalado
 - Tasa de errores: ≤ 1% durante el proceso de escalado
 - Evidencia de activación automática de réplicas adicionales de microservicios
-- Logs detallados del comportamiento del load balancer y métricas de CPU/memoria
 
 ## **Recursos Requeridos**
 **Software:**
