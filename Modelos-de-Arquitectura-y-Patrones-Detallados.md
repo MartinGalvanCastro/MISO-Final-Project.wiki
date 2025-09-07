@@ -45,7 +45,19 @@ El modelo de datos de MediSupply implementa microservicios distribuidos donde ca
 Las referencias externas son UUIDs sin claves foráneas que conectan servicios manteniendo autonomía evolutiva, donde cada servicio valida integridad mediante APIs en lugar de restricciones de base de datos, permitiendo despliegue y escalado independiente sin dependencias transaccionales entre servicios. Implementamos desnormalización copiando datos críticos (cliente_razon_social en órdenes, producto_sku en ítems) directamente en entidades consumidoras para evitar llamadas entre servicios durante consultas frecuentes, sacrificando normalización por rendimiento en operaciones que deben responder en menos de 2 segundos. PRODUCTO_CACHE actúa como vista materializada en Inventario que se sincroniza automáticamente con eventos ProductCreated/Updated del catálogo, garantizando búsquedas de inventario sub-segundo sin dependencias externas y eliminando puntos de falla durante operaciones críticas como validación de stock en tiempo real para creación de órdenes.
 
 ## Patrones detallados 
-
-# Patrones Detallados de los componentes
-
-Dentro de cada microservicio identificado en la arquitectura, 
+```markdown
+| **Patrón** | **Aplicación en la Arquitectura** | **Relación con ASR** |
+|------------|-----------------------------------|----------------------|
+| **Puertos y Adaptadores (Arquitectura Hexagonal)** | Para todos nuestros microsrevicios, aplicaremos separación del núcleo de dominio mediante puertos (interfaces que definen contratos) y adaptadores (implementaciones concretas para bases de datos, APIs, colas). Permite que la lógica de negocio permanezca estable mientras las tecnologías evolucionan independientemente. | A-06: Facilita rollback rápido al permitir intercambio de adaptadores sin afectar dominio |
+| **Inversión de Dependencias** | Los módulos de alto nivel dependen de abstracciones definidas como interfaces, implementadas por adaptadores específicos. Facilita pruebas unitarias y flexibilidad tecnológica. | A-04, A-10: Mejora testabilidad para pipeline CI/CD y pruebas de regresión automática |
+| **Patrón Repository** | Abstrae la persistencia mediante interfaces específicas por agregado, permitiendo intercambiar tecnologías de base de datos sin impactar el dominio. | A-02: Optimiza consultas de inventario mediante implementaciones especializadas para P95 ≤2s |
+| **Responsabilidad Única** | Cada clase dentro del microservicio maneja una preocupación específica y bien delimitada, evitando responsabilidades múltiples que generen acoplamiento. | A-04, A-10: Simplifica testing y debugging en pipeline CI/CD |
+| **Abierto/Cerrado** | Los servicios se extienden mediante nuevas implementaciones de interfaces existentes sin modificar código establecido. | A-06: Permite agregar funcionalidades sin riesgo de rollback por cambios en código estable |
+| **Patrón Strategy** | Algoritmos intercambiables para optimización de rutas y recomendaciones de productos, seleccionables dinámicamente según contexto. | A-03: Optimiza throughput mediante algoritmos adaptativos para picos de 400 pedidos/min |
+| **Patrón Command** | Operaciones CQRS costosas encapsuladas para procesamiento asíncrono, proporcionando respuestas inmediatas a usuarios. | A-02: Mantiene P95 ≤2s delegando operaciones pesadas a procesamiento background |
+| **Patrón Observer** | Comunicación asíncrona entre microservicios via eventos de dominio manteniendo desacoplamiento temporal. | A-03: Permite procesamiento distribuido para alcanzar throughput de 400 pedidos/min |
+| **Controller/Facade** | BFF coordina operaciones complejas multi-servicio y proporciona interfaz unificada que simplifica la complejidad para aplicaciones cliente. | A-02: Optimiza latencia mediante orquestación inteligente y cache de respuestas |
+| **Experto en Información** | Cada microservicio es autoridad en su dominio específico. | A-01: Reduce puntos de falla al distribuir responsabilidades, mejorando disponibilidad 99.95% |
+| **Creador** | Servicios de aplicación crean entidades de dominio porque poseen el contexto y conocimiento de reglas de negocio necesarias. | A-07: Centraliza validación server-side en el punto de creación de entidades |
+| **Bajo Acoplamiento/Alta Cohesión** | Estructura interna de microservicios organizada en capas con responsabilidades definidas. Funcionalidades agrupadas por razones de cambio similares. | A-04, A-06: Facilita testing aislado y rollback independiente por capa |
+```
