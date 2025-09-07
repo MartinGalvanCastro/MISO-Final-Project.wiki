@@ -5,7 +5,7 @@ Validación de Recuperación Automática en Despliegue Rolling Uno-a-Uno en ECS
 ---
 
 ## Propósito del Experimento  
-Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedores, si una falla por error de código, el sistema la **revierte en menos de 3 minutos** y la otra tarea **no se ve afectada**, manteniendo la disponibilidad del servicio en hora pico (200 usuarios).  
+Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedores, si una falla por error de código, el sistema la **revierte en menos de 3 minutos** y la otra tarea **no se ve afectada**, manteniendo la disponibilidad del servicio durante una alta demanda (400 usuarios).  
 **Punto de sensibilidad:** la capacidad de ECS de manejar despliegues *rolling* con **circuit breaker** y health checks en ALB.
 
 ---
