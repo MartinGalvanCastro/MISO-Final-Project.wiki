@@ -22,10 +22,9 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 - PostgreSQL serverless (Aurora/Azure SQL/Cloud SQL)
 
 **Librerías:**
-- FastAPI con uvicorn workers
-- SQLAlchemy con async support
-- Redis para cache
-- Pydantic para validación
+- FastAPI
+- SQLAlchemy
+- Pydantic
 
 ## **Elementos de Arquitectura Involucrados**
 **ASR Asociado:** A-03.1 - Escalabilidad en Pico de Demanda
