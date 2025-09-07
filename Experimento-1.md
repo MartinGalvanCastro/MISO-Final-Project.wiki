@@ -82,11 +82,9 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 
 | Táctica | Descripción |
 |---------|-------------|
-| **Auto-scaling Serverless** | Escalado automático basado en requests por segundo y concurrencia |
-| **Connection Pooling** | RDS Proxy o connection pooling para funciones serverless |
+| **Auto-scaling en ECS** | Escalado automático basado en métricas de CPU, memoria o requests |
+| **Connection Pooling** | RDS Proxy para optimizar conexiones |
 | **Async Processing** | Event-driven processing para operaciones no críticas |
-| **Circuit Breaker** | Timeouts y retries configurables entre functions |
-| **Caching Layer** | Redis/ElastiCache para reducir latencia de consultas |
 
 ---
 
