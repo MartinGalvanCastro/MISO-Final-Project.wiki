@@ -30,15 +30,14 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 **ASR Asociado:** A-03.1 - Escalabilidad en Pico de Demanda
 
 **Elementos Involucrados:**
-- Vista de Despliegue: Functions serverless, API Gateway, Auto-scaling triggers
+- Vista de Despliegue: ECS, Application load balancer, SQS
 - Vista de Componentes: Order Management Function, Inventory Function, Gateway
 - Conectores: API Gateway, Event triggers, Database serverless connections
 
 **Puntos de Sensibilidad:**
-- Cold start time de functions bajo alta carga
-- Concurrency limits y throttling
-- Connection pooling con base de datos serverless
-- Propagación de escalado entre functions dependientes
+- Cold start time de los contenedores bajo alta carga
+- Connection pooling con base de datos
+- Propagación de escalado de los contenedores
 
 ## **Esfuerzo Estimado**
 **Total: 40 horas** (10 horas por integrante)
