@@ -15,11 +15,11 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 
 ## **Recursos Requeridos**
 **Software:**
-- Plataforma serverless (AWS Lambda/Azure Functions/Google Cloud Functions)
-- Framework serverless (Serverless Framework o AWS SAM)
-- CloudWatch/Azure Monitor para monitoreo
-- Locus para pruebas de carga
-- PostgreSQL serverless (Aurora/Azure SQL/Cloud SQL)
+- Plataforma de contenedores (AWS ECS/Fargate)
+- Infrastructure as Code (Terraform)
+- CloudWatch para monitoreo
+- Locust para pruebas de carga
+- PostgreSQL
 
 **Librerías:**
 - FastAPI
