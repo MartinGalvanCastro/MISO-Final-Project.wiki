@@ -8,7 +8,7 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 
 ## **Resultados Esperados**
 - Métricas de throughput: incremento sostenido de 100 a 400 pedidos/min
-- Tiempo de escalado: ≤ 2 minutos desde detección de carga hasta capacidad completa
+- Tiempo de escalado: ≤ 5 minutos desde detección de carga hasta capacidad completa
 - Latencia de respuesta: mantenerse ≤ 3 segundos durante el escalado
 - Tasa de errores: ≤ 1% durante el proceso de escalado
 - Evidencia de activación automática de réplicas adicionales de microservicios
