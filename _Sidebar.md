@@ -49,6 +49,18 @@
 
 
 ## Semana 5
-* [Modelos de Arquitectura y Patrones Detallados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados)
+* Modelos de Arquitectura y Patrones Detallados
+  * [Vista Funcional](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#vista-funcional)
+    * [Vista desde FE Web](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#vista-desde-fe-web)
+    * [Vista desde FE App Cliente](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#vista-desde-fe-app-cliente)
+    * [Vista desde FE App Vendedor](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#vista-desde-fe-app-vendedor)
+    * [Decisiones de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#decisiones-de-arquitectura)
+  * [Vista de Despliegue](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#vista-de-despliegue)
+    * [Explicación del Despliegue](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#explicaci%C3%B3n-del-despliegue)
+    * [Decisiones de Arquitectura](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#decisiones-de-arquitectura-1)
+  * [Vista de Información](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#vista-de-informaci%C3%B3n)
+    * [Modelo de Datos](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#modelo-de-datos)
+    * [Explicación](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#explicacion)
+  * [Patrones Detallados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#patrones-detallados)
 * [Experimento 1](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-1)
 * [Experimento 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-2)
