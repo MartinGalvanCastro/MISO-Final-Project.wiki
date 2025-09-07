@@ -168,7 +168,7 @@ Una orden se considera **exitosa** cuando:
 3. ✅ El evento "Orden Creada" se publica exitosamente en SQS
 4. ✅ La respuesta HTTP retorna status 201 (Created) en menos de 2 segundos
 
-**Nota:** El experimento NO validará que Entregas Service reciba el mensaje, solo que el evento se encole correctamente en SQS.
+**Nota:** El experimento NO validará que Entregas Service reciba el mensaje, solo que el evento se encole correctamente en SQS. Ya que nuestra arquitectura contempla la generación del envío, el estado, etc. Parte de otro dominio
 
 ## **Justificación**
 Seleccionamos el ASR A-03.1 enfocándose en Ordenes Service porque representa el cuello de botella crítico durante emergencias sanitarias. La capacidad de procesar 400 pedidos/minuto manteniendo validaciones de stock y publicación de eventos es fundamental para la continuidad del suministro médico. Este experimento aislado permite validar la efectividad del escalado horizontal sin variables externas, midiendo específicamente: latencia de comunicación HTTP con Inventario Service, throughput de SQS para eventos "Orden Creada". Las 20 horas permitirán implementar circuit breakers efectivos, optimizar connection pooling, y medir el comportamiento real del Ordenes Service bajo carga sostenida de 4x la capacidad normal.
