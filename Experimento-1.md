@@ -118,22 +118,7 @@ El auto-escalado horizontal de microservicios puede sostener un incremento de ca
 **Python 3.12** - Soporte nativo async/await, performance optimizado para I/O intensivo como procesamiento de pedidos
 
 ### **Plataforma de Despliegue**
-**ECS con Fargate** - Auto-escalado con métricas de CPU/memoria, ejecución sin servidores, gestión simplificada de contenedores. Reducción de latencia con un mínimo de tareas pre-provisionadas.
-
-### **Bases de Datos**
-**PostgreSQL** -
-
-### **Herramientas de Análisis**
-**CloudWatch** -
-
-### **Librerías**
-- **FastAPI**
-- **Boto3**
-- SQLAlchemy
-- Pydantic
-
-### **Frameworks de Desarrollo**
-**FastAPI**. Eliminación de cold start mediante provisioned concurrency en funciones críticas.
+**Serverless Platform (AWS Lambda/Azure Functions/Google Cloud Functions)** - Auto-escalado nativo, pay-per-execution, gestión automática de infraestructura. Eliminación de cold start mediante provisioned concurrency en funciones críticas.
 
 ### **Bases de Datos**
 **PostgreSQL** - 
