@@ -6,14 +6,13 @@ Validación de Recuperación Automática en Despliegue Rolling Uno-a-Uno en ECS
 
 ## Propósito del Experimento  
 Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedores, si una falla por error de código, el sistema la **revierte en menos de 3 minutos** y la otra tarea **no se ve afectada**, manteniendo la disponibilidad del servicio durante una alta demanda (400 usuarios).  
-**Punto de sensibilidad:** la capacidad de ECS de manejar despliegues *rolling* con **circuit breaker** y health checks en ALB.
+**Punto de sensibilidad:** la capacidad de ECS de manejar despliegues *Blue-Green*, manejo y aprovisionamiento de infraestructura
 
 ---
 
 ## Resultados Esperados  
-- **MTTR:** ≤ 3 minutos desde la falla hasta la restauración de ambas tareas saludables.  
-- **Pérdida de solicitudes:** ≤ 0.1% durante la transición.  
-- **Disponibilidad proyectada:** ≥ 99.95% mensual.  
+- **MTTR:** ≤ 3 minutos desde la detección de la falla  
+- **Pérdida de solicitudes:** ≤ 5% durante la transición.    
 - **Rollback automático** de la tarea fallida.  
 - **Evidencia en métricas:** ALB TargetHealth, errores 5xx, logs de ECS/CloudWatch.
 
@@ -57,11 +56,11 @@ Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedor
 ---
 
 ## Esfuerzo Estimado  
-**Total: 24 horas (6 horas por integrante)**  
-- Configuración y despliegue: 6 horas  
-- Ejecución de pruebas de carga/falla: 8 horas  
-- Análisis de métricas: 6 horas  
-- Documentación: 4 horas  
+**Total: 20 horas (5 horas por integrante)**  
+- Configuración y despliegue: 5 horas  
+- Ejecución de pruebas de carga/falla: 7 horas  
+- Análisis de métricas: 5 horas  
+- Documentación: 3 horas  
 
 ---
 
