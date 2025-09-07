@@ -45,7 +45,7 @@ El modelo de datos de MediSupply implementa microservicios distribuidos donde ca
 Las referencias externas son UUIDs sin claves foráneas que conectan servicios manteniendo autonomía evolutiva, donde cada servicio valida integridad mediante APIs en lugar de restricciones de base de datos, permitiendo despliegue y escalado independiente sin dependencias transaccionales entre servicios. Implementamos desnormalización copiando datos críticos (cliente_razon_social en órdenes, producto_sku en ítems) directamente en entidades consumidoras para evitar llamadas entre servicios durante consultas frecuentes, sacrificando normalización por rendimiento en operaciones que deben responder en menos de 2 segundos. PRODUCTO_CACHE actúa como vista materializada en Inventario que se sincroniza automáticamente con eventos ProductCreated/Updated del catálogo, garantizando búsquedas de inventario sub-segundo sin dependencias externas y eliminando puntos de falla durante operaciones críticas como validación de stock en tiempo real para creación de órdenes.
 
 ## Patrones detallados 
-```markdown
+
 | **Patrón** | **Aplicación en la Arquitectura** | **Relación con ASR** |
 |------------|-----------------------------------|----------------------|
 | **Puertos y Adaptadores (Arquitectura Hexagonal)** | Para todos nuestros microsrevicios, aplicaremos separación del núcleo de dominio mediante puertos (interfaces que definen contratos) y adaptadores (implementaciones concretas para bases de datos, APIs, colas). Permite que la lógica de negocio permanezca estable mientras las tecnologías evolucionan independientemente. | A-06: Facilita rollback rápido al permitir intercambio de adaptadores sin afectar dominio |
@@ -60,4 +60,3 @@ Las referencias externas son UUIDs sin claves foráneas que conectan servicios m
 | **Experto en Información** | Cada microservicio es autoridad en su dominio específico. | A-01: Reduce puntos de falla al distribuir responsabilidades, mejorando disponibilidad 99.95% |
 | **Creador** | Servicios de aplicación crean entidades de dominio porque poseen el contexto y conocimiento de reglas de negocio necesarias. | A-07: Centraliza validación server-side en el punto de creación de entidades |
 | **Bajo Acoplamiento/Alta Cohesión** | Estructura interna de microservicios organizada en capas con responsabilidades definidas. Funcionalidades agrupadas por razones de cambio similares. | A-04, A-06: Facilita testing aislado y rollback independiente por capa |
-```
