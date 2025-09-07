@@ -40,11 +40,11 @@ Validar que el sistema puede escalar automáticamente de 100 pedidos/min a 400 p
 - Propagación de escalado de los contenedores
 
 ## **Esfuerzo Estimado**
-**Total: 40 horas** (10 horas por integrante)
-- Diseño y configuración: 12 horas
-- Implementación: 16 horas  
-- Pruebas y análisis: 8 horas
-- Documentación: 4 horas
+**Total: 20 horas** (5 horas por integrante)
+- Diseño y configuración: 6 horas
+- Implementación: 8 horas  
+- Pruebas y análisis: 4 horas
+- Documentación: 2 horas
 
 ---
 
