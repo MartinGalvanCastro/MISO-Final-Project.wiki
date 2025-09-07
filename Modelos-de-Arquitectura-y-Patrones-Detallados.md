@@ -8,7 +8,8 @@ Para la vista funcional tipo C&C, el equipo desarrollo 3 diagramas para mantener
 <img width="2000" height="1059" alt="image" src="https://github.com/user-attachments/assets/849efe32-1c37-4f31-863b-3ba15c8e1591" />
 
 ## Vista desde FE App Vendedor
-<img width="1290" height="1125" alt="image" src="https://github.com/user-attachments/assets/3f7fbd93-2091-4821-8f8b-d374f06b8156" />
+<img width="1590" height="1125" alt="image" src="https://github.com/user-attachments/assets/938cb6e9-40e9-49aa-9023-976c532ae55f" />
+
 
 ## Desiciones de Arquitectura
 - Elegimos microservicios debido a los requisitos no funcionales específicos de MediSupply: disponibilidad 99.95% (7x24x365), distribución geográfica en 4 países, escalabilidad de 100-400 usuarios concurrentes, y latencia ≤2 segundos. Un monolito crearía un punto único de falla violando la disponibilidad requerida, mientras que SOA tradicional con protocolos pesados no cumpliría con los requisitos de latencia. Los microservicios permiten fallas independientes, despliegue regional, escalado independiente por servicio, y autonomía del equipo de 4 personas para desarrollar servicios diferentes en paralelo.
