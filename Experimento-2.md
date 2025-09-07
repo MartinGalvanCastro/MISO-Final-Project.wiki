@@ -48,8 +48,7 @@ Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedor
 
 **Puntos de Sensibilidad:**  
 - Health checks de ALB y contenedor  
-- Rolling update uno a uno  
-- Circuit breaker de ECS (rollback automático)  
+- Tiempo de rollback durante Blue-Green Deployment
 
 ---
 
@@ -65,7 +64,7 @@ Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedor
 ## Hipótesis de Diseño  
 
 **Punto de Sensibilidad**  
-ECS, configurado con health checks y Blue-Green deplyments, puede manejar un despliegue fallido aislando los contenedores defectuosos y manteniendo el servicio con los otros contenedores activos.
+ECS, configurado con health checks y Blue-Green deployments, puede manejar un despliegue fallido aislando los contenedores defectuosos y manteniendo el servicio con los otros contenedores activos.
 
 **Nivel de Incertidumbre**  
 Medio — se desconoce el tiempo real de detección de falla y rollback bajo carga real (400 usuarios).
@@ -96,9 +95,6 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 |--------------------------|-------------|
 | Redundancia              | 2 tareas activas detrás de ALB |
 | Health Checks            | Validación periódica en ALB y contenedor (`/ready`) |
-| Connection Draining      | Tráfico drenado antes de parar tarea vieja |
-| Circuit Breaker ECS      | Rollback automático si la tarea nueva no queda healthy |
-| Retry/Timeouts en Cliente| Manejo de solicitudes fallidas durante la transición |
 
 ---
 
@@ -109,7 +105,6 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 | OrderService          | Procesar pedidos, mantener disponibilidad  | FastAPI + ECS |
 | InventoryService      | Consultar stock en tiempo real              | FastAPI + ECS |
 | API Gateway / ALB     | Balanceo de carga y health checks           | AWS ALB |
-| Observabilidad        | Métricas y logs de despliegue               | CloudWatch |
 
 ---
 
@@ -129,6 +124,7 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 - **Base de datos:** PostgreSQL  
 - **Despliegue:** AWS ECS (Fargate), ALB, CloudWatch  
 - **Herramientas:** Locust (pruebas de carga)
+- **CI/CD Pipeline:** CodeDeploy
 
 ---
 
@@ -136,7 +132,7 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 
 | Integrante | Tareas | Esfuerzo Estimado |
 |------------|--------|--------------------|
-| Andrés     | Configurar ECS Service (min/maxPercent). Implementar health check `/ready`. | 5 h |
+| Andrés     | Configurar ECS Service (min/maxPercent). Implementar health check `/ready`. Configurar CI/CD | 5 h |
 | Diego      | Desarrollar prueba de despliegue con falla (imagen rota). Ejecutar pruebas de carga. | 5 h |
 | Martín     | Monitoreo en CloudWatch (RPS, errores, TargetHealth). Ajuste de parámetros de ALB. | 5 h |
 | Juan       | Documentar resultados (MTTR, % errores). Preparar informe final. | 5 h |
@@ -147,4 +143,4 @@ Microservicios en contenedores + Balanceo de carga + Rolling updates controlados
 - Análisis grupal de métricas (3 h)  
 
 ## Justificación
-El ASR A-01.1 fue seleccionado porque aborda la causa más común de interrupciones en sistemas de producción: deployments defectuosos durante horarios de alta demanda. El 70% de los outages en la industria son causados por cambios de código, y en el contexto de MediSupply, una falla entre 9-11 AM (horario pico hospitalario) podría interrumpir el suministro de medicamentos críticos. La combinación de detección automática de fallas, health checks, circuit breakers y auto-healing representa un nivel de complejidad técnica significativo que el equipo no ha implementado previamente. El requisito contractual de 99.95% de disponibilidad mensual hace que este escenario sea no negociable - una interrupción de más de 3 minutos podría violar los SLAs. Las 35 horas permitirán implementar mecanismos de inyección de fallas controladas, configurar monitoring proactivo, y validar que el sistema puede recuperarse automáticamente sin intervención humana, lo cual es fundamental para operar 24/7 en el sector salud.  
+El ASR A-01.1 fue seleccionado porque aborda la causa más común de interrupciones en sistemas de producción: deployments defectuosos durante horarios de alta demanda. El 70% de los outages en la industria son causados por cambios de código, y en el contexto de MediSupply, una falla entre 9-11 AM (horario pico hospitalario) podría interrumpir el suministro de medicamentos críticos. La combinación de detección automática de fallas, health checks, circuit breakers y auto-healing representa un nivel de complejidad técnica significativo que el equipo no ha implementado previamente. El requisito contractual de 99.95% de disponibilidad mensual hace que este escenario sea no negociable - una interrupción de más de 3 minutos podría violar los SLAs. Las 35 horas permitirán implementar mecanismos de inyección de fallas controladas, configurar monitoring proactivo, y validar que el sistema puede recuperarse automáticamente sin intervención humana, lo cual es fundamental para operar 24/7 en el sector salud.
