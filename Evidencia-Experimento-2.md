@@ -82,5 +82,5 @@ De los resultados del despliegue, como se puede ver en el video de evidencia, el
 A lo largo de la implementación y experimentación, se tuvo que refinar la arquitectura del sistema, específicamente los servicios de la nube a usar. El equipo descubrió ciertas incompatibilidades entre servicios que había puesto que iba a usar, por lo que se tuvo que generar cambios mientras se hacía la implementación del experimento, lo que afectó los estimativos de tiempo iniciales.
 Aunque no se pudo lograr un rollback totalmente automatizado, se pudo confirmar que se tiene un rollback funcional, capaz de dejar los diferentes microservicios en un estado operacional.
 
-Un punto de sensibilidad que no se pudo resolver fue el tiempo de deteccion de falla, ya que aunque code deploy detectaba las instancias como no sanas, no hacia trigger del rollback, si no que seguia intentando desplegar las instancias defectuosas. 
+Un punto de sensibilidad que no se pudo resolver fue el tiempo de deteccion de falla, ya que aunque code deploy detectaba las instancias como no sanas, no hacia trigger del rollback, si no que seguia intentando desplegar las instancias defectuosas. Aseguramos que el sistema tuviera un funcionamiento correcto pero no el tiempo de deteccion de falla, por lo que el equipo considera este un punto para refinar sobre la arquitectura
 
