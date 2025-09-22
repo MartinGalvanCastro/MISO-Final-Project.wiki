@@ -42,8 +42,6 @@
 
 ## Historias de Usuario — Sprint 1 (funcionales, por capa)
 
-> **Nota:** El flujo web **no incluye edición ni eliminación**; únicamente **creación** y **listado**. Todas las historias web son para **administrador de la plataforma web**.
-
 ### **Frontend Web (FE)**
 
 #### **FE-01 — Autenticación y navegación protegida**
