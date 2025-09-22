@@ -195,3 +195,29 @@
 **Criterios de aceptación**
 - Bucket/repositorio creado y accesible desde el servicio de productos.
 - Límites de tamaño y tipos de archivo configurados.
+
+---
+
+### **Arquitectura (ARQ)**
+
+### ARQ-01 — Pipeline CI/CD ≤ 10 min
+**Como** equipo de desarrollo  
+**quiero** que el pipeline complete en ≤10 min con todas las validaciones  
+**para** acelerar entregas manteniendo la calidad.
+
+**Criterios de aceptación**
+- El pipeline de PR ejecuta, como mínimo: *lint*, *unit*, *integration* y *e2e*.
+- Tiempo total de una ejecución sin cola: **≤ 10 minutos** desde el disparo hasta el resultado final.
+- Todos los *gates* deben estar en estado **verde** para permitir *merge*.
+
+---
+
+### ARQ-02 — Rollback rápido ≤ 5 min
+**Como** sistema  
+**quiero** que los despliegues de versiones defectuosas se reviertan en ≤5 min  
+**para** minimizar el impacto en operaciones críticas.
+
+**Criterios de aceptación**
+- Existe un procedimiento de *rollback* **documentado y automatizado** (p. ej., *blue/green*).
+- La acción de *rollback* puede ejecutarse bajo demanda y revierte a la última versión estable en **≤ 5 minutos**.
+- Al finalizar, el tráfico queda servido por la versión estable y se registran eventos de *rollback* y resultado.
