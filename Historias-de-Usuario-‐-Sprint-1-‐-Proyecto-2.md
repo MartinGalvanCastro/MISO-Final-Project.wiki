@@ -1,4 +1,4 @@
-## Historias de Usuario — Sprint 1 (funcionales, por capa)
+## Historias de Usuario — Sprint 1
 
 ### **Frontend Web (FE)**
 
