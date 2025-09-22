@@ -196,28 +196,184 @@
 - Bucket/repositorio creado y accesible desde el servicio de productos.
 - Límites de tamaño y tipos de archivo configurados.
 
+
+# Historias de Arquitectura Corregidas
+
+
+## **A-01 — SLA disponibilidad**
+**Como** usuario de compras  
+**cuando** accedo a la plataforma web  
+**dado que** el sistema opera normalmente  
+**quiero** que esté disponible  
+**para** realizar pedidos críticos.  
+**Esto debe suceder** el 99.95% del tiempo mensual (máximo 26.4 min downtime/mes).  
+**Criterios de aceptación**
+- Dado el monitoreo continuo, Cuando se mide la disponibilidad mensual, Entonces el uptime es ≥99.95%.
+
 ---
 
-### **Arquitectura (ARQ)**
-
-#### ARQ-01 — Pipeline CI/CD ≤ 10 min
-**Como** equipo de desarrollo  
-**quiero** que el pipeline complete en ≤10 min con todas las validaciones  
-**para** acelerar entregas manteniendo la calidad.
-
+## **A-02 — Desempeño consultas**
+**Como** cliente institucional  
+**cuando** consulto inventario  
+**dado que** el sistema está bajo carga normal (100 req/min)  
+**quiero** recibir respuesta rápida  
+**para** tomar decisiones inmediatas sobre disponibilidad.  
+**Esto debe suceder** en menos de 2 segundos el 95% de las veces.  
 **Criterios de aceptación**
-- El pipeline de PR ejecuta, como mínimo: *lint*, *unit*, *integration* y *e2e*.
-- Tiempo total de una ejecución sin cola: **≤ 10 minutos** desde el disparo hasta el resultado final.
-- Todos los *gates* deben estar en estado **verde** para permitir *merge*.
+- Dado test de carga de 100 req/min durante 10 min, Cuando se miden los tiempos de respuesta, Entonces P95 ≤2s en consultas.
 
 ---
 
-#### ARQ-02 — Rollback rápido ≤ 5 min
-**Como** sistema  
-**quiero** que los despliegues de versiones defectuosas se reviertan en ≤5 min  
-**para** minimizar el impacto en operaciones críticas.
-
+## **A-03 — Throughput campañas**
+**Como** responsable de compras  
+**cuando** proceso pedidos masivos  
+**dado que** el sistema está en pico de demanda durante campañas sanitarias  
+**quiero** que procese todos los pedidos sin rechazos  
+**para** no perder ventas críticas.  
+**Esto debe suceder** procesando ≥400 pedidos/min con 99% de éxito.  
 **Criterios de aceptación**
-- Existe un procedimiento de *rollback* **documentado y automatizado** (p. ej., *blue/green*).
-- La acción de *rollback* puede ejecutarse bajo demanda y revierte a la última versión estable en **≤ 5 minutos**.
-- Al finalizar, el tráfico queda servido por la versión estable y se registran eventos de *rollback* y resultado.
+- Dado escenario de pico de 30 min, Cuando se mide throughput, Entonces proceso ≥400 pedidos/min con tasa éxito ≥99%.
+
+---
+
+## **A-04 — Pipeline CI/CD**
+**Como** desarrollador  
+**cuando** hago merge de código  
+**dado que** el pipeline ejecuta todas las validaciones  
+**quiero** que complete rápidamente  
+**para** acelerar entregas sin comprometer calidad.  
+**Esto debe suceder** en menos de 10 minutos el 100% de las veces.  
+**Criterios de aceptación**
+- Dado un PR con cambios, Cuando corre pipeline completo, Entonces tiempo total ≤10 min con todos los gates verdes.
+
+---
+
+## **A-05 — Logging y métricas**
+**Como** administrador  
+**cuando** monitoreo el sistema  
+**dado que** está en operación normal  
+**quiero** visualizar logs estructurados y métricas en tiempo real  
+**para** resolver incidentes rápidamente.  
+**Esto debe suceder** con disponibilidad del 100% de métricas.  
+**Criterios de aceptación**
+- Dado cualquier endpoint ejecutándose, Cuando monitoreo, Entonces veo métricas y logs consultables en tiempo real.
+
+---
+
+## **A-06 — Rollback rápido**
+**Como** administrador  
+**cuando** detecto una versión defectuosa  
+**dado que** el sistema está fallando en producción  
+**quiero** revertir a versión estable  
+**para** minimizar impacto en operaciones críticas.  
+**Esto debe suceder** en menos de 5 minutos el 100% de las veces.  
+**Criterios de aceptación**
+- Dado release fallido detectado, Cuando ejecuto rollback, Entonces sistema revierte en ≤5 min.
+
+---
+
+## **A-07 — Validación server-side**
+**Como** encargado de almacén  
+**cuando** registro lotes de productos  
+**dado que** el sistema opera normalmente  
+**quiero** que valide campos obligatorios en el servidor  
+**para** prevenir errores de inventario.  
+**Esto debe suceder** el 100% de las veces bloqueando datos incompletos.  
+**Criterios de aceptación**
+- Dado registro de lote, Cuando faltan campos obligatorios, Entonces sistema bloquea guardado 100% de las veces.
+
+---
+
+## **A-08 — Instrumentación latencia**
+**Como** administrador  
+**cuando** monitoreo performance  
+**dado que** el sistema está bajo carga normal  
+**quiero** visualizar métricas P95 en panel  
+**para** verificar cumplimiento de SLA.  
+**Esto debe suceder** mostrando alertas cuando latencia supere 2 segundos.  
+**Criterios de aceptación**
+- Dado test de carga en endpoints, Cuando mido latencia, Entonces métricas P95 visibles y alertan si >2s.
+
+---
+
+## **A-09 — Logs centralizados**
+**Como** administrador  
+**cuando** investigo errores  
+**dado que** el sistema presenta fallos  
+**quiero** consultar logs unificados de todos los componentes  
+**para** encontrar trazas completas en troubleshooting.  
+**Esto debe suceder** encontrando correlación en menos de 1 minuto.  
+**Criterios de aceptación**
+- Dado error 5xx, Cuando consulto logs centralizados, Entonces encuentro traza completa en ≤1 min.
+
+---
+
+## **A-10 — Regresión automática**
+**Como** desarrollador  
+**cuando** merge código  
+**dado que** el pipeline ejecuta pruebas completas  
+**quiero** que detecte defectos críticos automáticamente  
+**para** prevenir bugs en producción.  
+**Esto debe suceder** completando en menos de 10 minutos y bloqueando merge si hay defectos.  
+**Criterios de aceptación**
+- Dado PR para merge, Cuando pipeline ejecuta pruebas, Entonces completa <10 min y bloquea si hay defectos críticos.
+
+---
+
+## **A-11 — Escalabilidad horizontal**
+**Como** administrador  
+**cuando** aumenta la carga de usuarios  
+**dado que** el sistema detecta sobrecarga (>80% CPU)  
+**quiero** que escale automáticamente  
+**para** mantener performance.  
+**Esto debe suceder** en menos de 2 minutos el 100% de las veces.  
+**Criterios de aceptación**
+- Dado sobrecarga detectada, Cuando CPU >80%, Entonces autoescala en ≤2 min.
+
+---
+
+## **A-12 — Localización productos**
+**Como** operario de bodega  
+**cuando** busco ubicación de productos  
+**dado que** el sistema opera con inventario completo  
+**quiero** respuesta inmediata  
+**para** preparar pedidos eficientemente.  
+**Esto debe suceder** en menos de 1 segundo el 99% de las veces.  
+**Criterios de aceptación**
+- Dado búsqueda de producto, Cuando consulto ubicación, Entonces respuesta en <1s P99.
+
+---
+
+## **A-13 — Generación rutas**
+**Como** coordinador de entregas  
+**cuando** optimizo rutas de hasta 20 camiones  
+**dado que** el sistema procesa datos logísticos  
+**quiero** cálculo rápido  
+**para** ajustar entregas en tiempo real.  
+**Esto debe suceder** en menos de 3 segundos el 100% de las veces.  
+**Criterios de aceptación**
+- Dado optimización de 20 rutas, Cuando genero cálculo, Entonces completa en <3s.
+
+---
+
+## **A-14 — Sincronización móvil**
+**Como** vendedor  
+**cuando** actualizo datos desde app móvil  
+**dado que** tengo conectividad intermitente  
+**quiero** que sincronice automáticamente  
+**para** mantener información actualizada.  
+**Esto debe suceder** en menos de 500ms cuando hay conectividad.  
+**Criterios de aceptación**
+- Dado conectividad disponible, Cuando sincronizo app, Entonces completa en <500ms.
+
+---
+
+## **A-15 — Detección anomalías**
+**Como** supervisor de seguridad  
+**cuando** ocurren operaciones sospechosas  
+**dado que** el sistema monitorea patrones normales  
+**quiero** alertas inmediatas  
+**para** prevenir fraudes.  
+**Esto debe suceder** en menos de 2 segundos el 100% de las veces.  
+**Criterios de aceptación**
+- Dado operación anómala, Cuando sistema detecta patrón, Entonces alerta en <
