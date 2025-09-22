@@ -68,3 +68,4 @@
 ## Semana 7
 * [Resultados Experimento 1](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-1)
 * [Resultados Experimento 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-2)
+* [Modelos Ajustados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-Ajustados)
