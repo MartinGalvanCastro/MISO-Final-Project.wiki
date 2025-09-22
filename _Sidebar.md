@@ -64,3 +64,7 @@
   * [Patrones Detallados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-de-Arquitectura-y-Patrones-Detallados#patrones-detallados)
 * [Experimento 1](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-1)
 * [Experimento 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Experimento-2)
+
+## Semana 7
+*[Resultados Experimento 1](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-1)
+*[Resultados Experimento 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-2)
