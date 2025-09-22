@@ -200,7 +200,7 @@
 
 ### **Arquitectura (ARQ)**
 
-### ARQ-01 — Pipeline CI/CD ≤ 10 min
+#### ARQ-01 — Pipeline CI/CD ≤ 10 min
 **Como** equipo de desarrollo  
 **quiero** que el pipeline complete en ≤10 min con todas las validaciones  
 **para** acelerar entregas manteniendo la calidad.
@@ -212,7 +212,7 @@
 
 ---
 
-### ARQ-02 — Rollback rápido ≤ 5 min
+#### ARQ-02 — Rollback rápido ≤ 5 min
 **Como** sistema  
 **quiero** que los despliegues de versiones defectuosas se reviertan en ≤5 min  
 **para** minimizar el impacto en operaciones críticas.
