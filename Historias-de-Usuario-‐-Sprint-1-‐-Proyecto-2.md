@@ -4,7 +4,7 @@
 
 #### **FE-01 — Autenticación**
 **Como** administrador de la plataforma web  
-**quiero** iniciar sesión y acceder solo a las vistas habilitadas  
+**quiero** iniciar sesión y acceder a la vista de administrador
 **para** trabajar de forma segura.  
 **Criterios de aceptación**
 - Puedo iniciar/cerrar sesión.
