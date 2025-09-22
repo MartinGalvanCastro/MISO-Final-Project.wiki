@@ -70,3 +70,4 @@
 * [Resultados Experimento 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-2)
 * [Modelos Ajustados](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Modelos-Ajustados)
 * [Plan de Trabajo Proyecto 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Plan-de-trabajo-sprints-1,-2-y-3)
+* [HUs Sprint 1 - Proyecto 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Usuario-%E2%80%90-Sprint-1-%E2%80%90-Proyecto-2)
