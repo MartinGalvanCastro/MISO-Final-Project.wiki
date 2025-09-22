@@ -8,7 +8,6 @@
 **para** trabajar de forma segura.  
 **Criterios de aceptación**
 - Puedo iniciar/cerrar sesión.
-- Layout y navegación lateral según Figma; cada vista muestra **tabla** y botón **“Nuevo …”** que abre **modal**.
 
 ---
 
