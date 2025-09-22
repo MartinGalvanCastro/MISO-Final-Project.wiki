@@ -376,4 +376,4 @@
 **para** prevenir fraudes.  
 **Esto debe suceder** en menos de 2 segundos el 100% de las veces.  
 **Criterios de aceptación**
-- Dado operación anómala, Cuando sistema detecta patrón, Entonces alerta en <
+- Dado operación anómala, Cuando sistema detecta patrón, Entonces alerta en <2s.
