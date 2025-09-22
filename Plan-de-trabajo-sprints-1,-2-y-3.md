@@ -1,253 +1,128 @@
-# Proyecto Final II — MediSupply  
-## Versión inicial del plan de trabajo (Sprints 1, 2 y 3) + Historias de Usuario Sprint 1
-
----
-
+# Proyecto Final II — MediSupply
 ## Plan de trabajo (Sprints 1, 2 y 3)
 
-### **Sprint 1 — Backend sólido + Web base (Semana 1)**
-**Objetivo:** Dejar APIs y web operativas con autenticación y **creación/listado** de entidades clave.  
-**Entregables:**
-- Autenticación y autorización por rol (BFF Web).
-- Servicios/backend para **crear** y **listar**: Proveedores, Productos (incluye **carga masiva** por archivo), Inventario (movimientos), Bodegas, Vendedores, Planes de venta y Órdenes (MVP).
-- Web (Next.js) con **navegación protegida** y vistas (tabla + modal) de: Proveedores, Productos de proveedor (incluye modal de **carga masiva**), Inventario (modal de **movimiento**), Bodegas, Vendedores, Planes de venta y Órdenes.
-- Datos semilla mínimos para operar los flujos.
+---
+
+### Sprint 1 — Backend sólido + Web base (Semana 1)
+**Objetivo:** dejar operativos los servicios principales y la web con login y creación/listado de entidades clave.
+
+**Alcance funcional**
+- **Autenticación y acceso**
+  - Web con login de administrador
+- **Catálogo y maestros**
+  - Proveedores: crear y listar.
+  - Productos: crear individual y **carga masiva** por archivo; listar.
+  - Bodegas: crear y listar.
+- **Operación**
+  - Inventario: añadir productos al inventario y listar productos del inventario
+  - Vendedores: crear y listar.
+  - Planes de venta: crear y listar.
+  - Órdenes (MVP): crear orden con ítems y listar.
+- **Web (Next.js)**
+  - Layout y navegación lateral según Figma.
+  - Vistas con **tabla + modal** para cada módulo anterior.
+- **Datos y ambiente**
+  - Seeds básicos (proveedores, productos, bodegas, vendedores, planes).
+  - Variables de entorno configuradas para backend y web.
+  - Despliegue a **ambiente de desarrollo** accesible para el equipo.
+
+**Entregables**
+- API y Web App
+- Endpoints de creación/listado para Proveedores, Productos (incluida **carga masiva**), Bodegas, Inventario, Vendedores, Planes y Órdenes.
+- Web con vistas de: Proveedores, Productos (incluye modal de **carga masiva**), Inventario, Bodegas, Vendedores, Planes y Órdenes.
+- Ambiente dev desplegado con datos de ejemplo.
+
+**Hitos**
+- H1: Login de administrador funcionando.
+- H2: CRUD de proveedores en FE y BE.
+- H3: CRUD de productos de proveedores en FE y BE.
+- H4: CRUD de vendedores en FE y BE.
+- H5: CRUD de planes de vendedores en FE y BE.
+- H6: CRUD de inventario en FE y BE.
+- H7: CRUD de bodegas en FE y BE.
+
+**Dependencias**
+- Esquema de datos inicial aprobado.
+- Archivo de plantilla para **carga masiva** (CSV/XLSX) validado por negocio.
 
 ---
 
-### **Sprint 2 — Web completa + Reportes + Arranque móviles (Semana 2)**
-**Objetivo:** Cerrar la web con **reportes** e iniciar apps móviles (Ventas y Clientes).  
-**Entregables:**
-- API de reportes (ejecutar/consultar y persistir último resultado por tipo: Ventas por vendedor QTD, Stock bajo, Órdenes por estado).
-- Web (reportes) según Figma: listado en **tabla** de ejecuciones/últimos resultados; **modal** para generar; detalle en tabla.
-- Móviles (React Native) – bootstrap:
-  - Ventas: login, lista clientes demo, registrar visita, crear pedido.
-  - Clientes: login, crear pedido y consultar estado.
-- Mejoras de estados de carga/errores, i18n (es/en) y accesibilidad básica en web.
+### Sprint 2 — Web completa + Reportes + Arranque móviles (Semana 2)
+**Objetivo:** completar la web con **reportes** y habilitar el **bootstrap** de las apps móviles.
+
+**Alcance funcional**
+- **Reportes (backend)**
+  - API para iniciar ejecuciones y consultar estado/resultado.
+  - Persistencia del último resultado por tipo:
+    - Ventas por vendedor (QTD)
+    - Stock bajo
+    - Órdenes por estado
+- **Reportes (web)**
+  - Vista de reportes según Figma:
+    - Tabla de ejecuciones/últimos resultados.
+    - **Modal** “Generar reporte”.
+    - Vista de **detalle** en tabla por tipo de reporte.
+- **Móviles (React Native) — bootstrap**
+  - App **Ventas**: login, lista de clientes demostrativos, registrar visita, crear pedido (contra APIs existentes).
+  - App **Clientes**: login, crear pedido y consultar estado.
+- **Experiencia web**
+  - Estados de carga/errores consistentes, textos i18n (es/en) y ajustes de accesibilidad básicos.
+
+**Entregables**
+- API de reportes operativa con tipos definidos.
+- Web: vista de reportes según Figma (tabla, modal de generación y detalle).
+- Repositorio RN con navegación y pantallas base para Ventas y Clientes conectadas al backend.
+
+**Hitos**
+- H1: “Generar reporte” disponible desde la web; estado y resultado visibles.
+- H2: Primer reporte de “Ventas por vendedor (QTD)” consultable en detalle.
+- H3: Apps móviles con login y flujo mínimo de creación/consulta de pedidos.
+
+**Dependencias**
+- Definición final de campos mostrados en los reportes.
+- Usuarios demo para login en móviles (credenciales y roles alineados al backend).
 
 ---
 
-### **Sprint 3 — Logística (rutas/vehículos) + Cierre móviles (Semana 3)**
-**Objetivo:** Implementar optimización de rutas y tracking, finalizar móviles y rematar pendientes de web.  
-**Entregables:**
-- Rutas (backend): optimización (heurística inicial), rutas activas, pedidos por ruta y tracking simulado de vehículos.
-- Web (logística) según Figma:
-  - Mini-dashboard logístico (rutas activas, vehículos activos, órdenes pendientes y acción **“Optimizar rutas”** mediante modal).
-  - **Rutas activas**: tabla que, al seleccionar una ruta, **se expande** mostrando **subtabla** con pedidos; exportación CSV.
-- Móviles finales:
-  - Ventas: ruta del día, geolocalización de visita y notas.
-  - Clientes: entregas programadas y tracking.
+### Sprint 3 — Logística (rutas/vehículos) + Cierre móviles (Semana 3)
+**Objetivo:** implementar **optimización de rutas** y **tracking**, finalizar funcionalidades móviles y ultimar pendientes web.
+
+**Alcance funcional**
+- **Rutas y tracking (backend)**
+  - Optimización de rutas (heurística inicial) con respuesta en dataset demo.
+  - Endpoints:
+    - `routes/optimize` (iniciar proceso)
+    - `routes/active` (listar rutas activas con datos mínimos)
+    - `routes/{id}/orders` (pedidos por ruta)
+  - Tracking simulado de vehículos y actualización de estados de entrega.
+- **Web (logística)**
+  - Mini-dashboard logístico según Figma:
+    - Rutas activas, vehículos activos, órdenes pendientes y acción **“Optimizar rutas”** vía **modal**.
+  - Vista **Rutas activas**:
+    - Tabla principal y **expansión** por ruta a **subtabla** de pedidos.
+    - Exportación CSV del detalle mostrado.
+- **Móviles (cierre)**
+  - App **Ventas**: ruta del día, geolocalización de visita, notas.
+  - App **Clientes**: entregas programadas y tracking.
+
+**Entregables**
+- API de logística (optimización, rutas activas, pedidos por ruta, tracking) disponible.
+- Web con mini-dashboard logístico y vista de rutas activas expandible según Figma.
+- Apps móviles con los flujos definidos listos para demostración.
+
+**Hitos**
+- H1: Optimización de rutas iniciada desde la web y resultados visibles.
+- H2: Rutas activas consultables; pedidos por ruta accesibles mediante expansión.
+- H3: Flujos móviles de Ventas y Clientes culminados con tracking simulado.
+
+**Dependencias**
+- Parâmetros de negocio para optimización (p.ej., ventanas horarias, cadena de frío, capacidad).
+- Datos de ejemplo suficientes para validar rutas y tracking.
 
 ---
 
-## Historias de Usuario — Sprint 1
+## Resumen temporal y de alcance
 
-### **Frontend Web (FE)**
-
-#### **FE-01 — Autenticación y navegación protegida**
-**Como** administrador de la plataforma web  
-**quiero** iniciar sesión y acceder solo a las vistas habilitadas  
-**para** trabajar de forma segura.  
-**Criterios de aceptación**
-- Puedo iniciar/cerrar sesión y visualizar mi rol.
-- Rutas no permitidas son inaccesibles/redirigen.
-- Layout y navegación lateral según Figma; cada vista muestra **tabla** y botón **“Nuevo …”** que abre **modal**.
-
----
-
-#### **FE-02 — Proveedores: crear y listar**
-**Como** administrador de la plataforma web  
-**quiero** crear proveedores mediante modal y verlos en una tabla  
-**para** mantener el catálogo de proveedores al día.  
-**Criterios de aceptación**
-- Tabla con columnas: Nombre, NIT, País, Estado.
-- Modal “Nuevo proveedor” con validaciones mínimas.
-- Tras guardar, la tabla refleja el nuevo registro.  
-**Campos (modal):** Nombre, NIT, País, Contacto, Email, Estado.
-
----
-
-#### **FE-03 — Productos: carga masiva**
-**Como** administrador de la plataforma web  
-**quiero** cargar productos desde un archivo en un modal  
-**para** agregar varios productos de una sola vez.  
-**Criterios de aceptación**
-- Botón “Carga masiva” abre modal para subir CSV/XLSX.
-- Se muestra un resumen de validación (creados/actualizados/errores).  
-**Campos (modal):** Archivo, Proveedor asociado, Confirmación.
-
----
-
-#### **FE-04 — Productos: crear y listar individual**
-**Como** administrador de la plataforma web  
-**quiero** crear un producto individual mediante modal y verlo en tabla  
-**para** tener la lista de productos actualizada.  
-**Criterios de aceptación**
-- Tabla con columnas: SKU, Nombre, Proveedor, Categoría, Estado.
-- Modal “Nuevo producto” con validaciones.  
-**Campos (modal):** SKU, Nombre, Proveedor, Precio, Unidad, Categoría, Estado.
-
----
-
-#### **FE-05 — Bodegas: crear y listar**
-**Como** administrador de la plataforma web  
-**quiero** crear bodegas mediante modal y verlas en tabla  
-**para** organizar el inventario por ubicación.  
-**Criterios de aceptación**
-- Tabla: Nombre, Ubicación, Tipo, Estado.
-- Modal “Nueva bodega”.  
-**Campos (modal):** Nombre, Ubicación, Tipo (general/cadena de frío), Capacidad (opcional), Estado.
-
----
-
-#### **FE-06 — Inventario: registrar movimiento**
-**Como** administrador de la plataforma web  
-**quiero** registrar ingresos, egresos o ajustes desde un modal y verlos reflejados en la tabla  
-**para** mantener el inventario al día.  
-**Criterios de aceptación**
-- Tabla: SKU, Bodega, Lote, Cantidad, Vencimiento, Estado.
-- Modal “Registrar movimiento” (tipo de movimiento, cantidad, motivo).  
-**Campos (modal):** SKU, Bodega, Tipo (ingreso/egreso/ajuste), Cantidad, Motivo.
-
----
-
-#### **FE-07 — Vendedores: crear y listar**
-**Como** administrador de la plataforma web  
-**quiero** crear vendedores mediante modal y verlos en tabla  
-**para** administrar el equipo comercial desde la plataforma.  
-**Criterios de aceptación**
-- Tabla: Nombre, Email, Región, Estado.
-- Modal “Nuevo vendedor”.  
-**Campos (modal):** Nombre, Email, Región, Teléfono, Estado.
-
----
-
-#### **FE-08 — Planes de venta: crear y listar**
-**Como** administrador de la plataforma web  
-**quiero** crear planes de venta mediante modal y verlos en tabla  
-**para** definir metas y periodos de venta.  
-**Criterios de aceptación**
-- Tabla: Nombre, Periodo, Meta, Responsable, Estado.
-- Modal “Nuevo plan”.  
-**Campos (modal):** Nombre, Periodo (desde/hasta), Meta (monto/unidades), Responsable, Estado.
-
----
-
-#### **FE-09 — Órdenes: crear y listar (MVP)**
-**Como** administrador de la plataforma web  
-**quiero** crear una orden con ítems mediante modal y verla en tabla  
-**para** iniciar el proceso de despacho de pedidos.  
-**Criterios de aceptación**
-- Tabla: ID, Cliente, Fecha, Total, Estado.
-- Modal “Nueva orden”: cliente e ítems (producto, cantidad, precio).  
-**Regla:** Estado inicial “creada”.  
-**Campos (modal):** Cliente, Ítems [{Producto, Cantidad, Precio}], Observaciones (opcional).
-
----
-
-### **Backend / BFF (BE)**
-
-#### **BE-01 — Autenticación y control de acceso**
-**Como** administrador de la plataforma web  
-**quiero** que el backend emita tokens y aplique roles  
-**para** proteger los recursos de la plataforma.  
-**Criterios de aceptación**
-- Login, emisión/validación de token y verificación de rol en BFF/servicios.
-- Rutas administrativas solo accesibles con el rol correspondiente.
-
----
-
-#### **BE-02 — Proveedores (crear/listar)**
-**Como** administrador de la plataforma web  
-**quiero** endpoints para crear y listar proveedores  
-**para** mantener el catálogo actualizado.  
-**Criterios de aceptación**
-- Endpoint de creación y listado con validaciones mínimas y estados coherentes.
-
----
-
-#### **BE-03 — Productos (crear/listar + carga masiva)**
-**Como** administrador de la plataforma web  
-**quiero** endpoints para crear/listar productos y subir archivos de carga masiva  
-**para** agregar productos de forma rápida y confiable.  
-**Criterios de aceptación**
-- Creación y listado individual.
-- Endpoint de carga masiva que procese CSV/XLSX y retorne un resumen.
-
----
-
-#### **BE-04 — Inventario (movimientos + listado)**
-**Como** administrador de la plataforma web  
-**quiero** registrar movimientos y consultar inventario por SKU/bodega  
-**para** tener las existencias correctas en todo momento.  
-**Criterios de aceptación**
-- Endpoint de movimiento (ingreso/egreso/ajuste) con motivo.
-- Listado por SKU/bodega con cantidades resultantes.
-
----
-
-#### **BE-05 — Bodegas (crear/listar)**
-**Como** administrador de la plataforma web  
-**quiero** crear bodegas y listarlas  
-**para** organizar los productos por ubicación.  
-**Criterios de aceptación**
-- Endpoint de creación y listado con datos mínimos de la bodega.
-
----
-
-#### **BE-06 — Vendedores (crear/listar)**
-**Como** administrador de la plataforma web  
-**quiero** crear y listar vendedores  
-**para** contar con el equipo comercial en la plataforma.  
-**Criterios de aceptación**
-- Endpoint de creación y listado con datos mínimos del vendedor.
-
----
-
-#### **BE-07 — Planes de venta (crear/listar)**
-**Como** administrador de la plataforma web  
-**quiero** crear y listar planes de venta  
-**para** establecer metas y periodos de seguimiento.  
-**Criterios de aceptación**
-- Endpoint de creación y listado con metas y periodo.
-
----
-
-#### **BE-08 — Órdenes (crear/listar, MVP)**
-**Como** administrador de la plataforma web  
-**quiero** crear órdenes con ítems y listarlas  
-**para** dar inicio al ciclo de despacho.  
-**Criterios de aceptación**
-- Endpoint para crear orden (cliente, ítems) con estado inicial “creada”.
-- Endpoint para listar órdenes con datos básicos.
-
----
-
-### **Infraestructura / Operación (INFRA)**
-
-#### **INFRA-01 — Datos semilla y configuración de entorno**
-**Como** administrador de la plataforma web  
-**quiero** disponer de datos de ejemplo y variables configuradas  
-**para** ejecutar los flujos del sprint en desarrollo.  
-**Criterios de aceptación**
-- Seeds de proveedores, productos, bodegas, vendedores, planes.
-- Variables de entorno y secretos definidos para backend y web.
-
----
-
-#### **INFRA-02 — Despliegue a ambiente de desarrollo**
-**Como** administrador de la plataforma web  
-**quiero** que backend y web estén desplegados en un entorno accesible  
-**para** validar los flujos del sprint.  
-**Criterios de aceptación**
-- Servicios accesibles (API + Web) con autenticación activa.
-
----
-
-#### **INFRA-03 — Almacenamiento de archivos para carga masiva**
-**Como** administrador de la plataforma web  
-**quiero** un almacenamiento confiable para los archivos de carga masiva  
-**para** soportar la creación de productos por archivo.  
-**Criterios de aceptación**
-- Bucket/repositorio creado y accesible desde el servicio de productos.
-- Límites de tamaño y tipos de archivo configurados.
+- **Semana 1 (Sprint 1):** backend base + web con creación/listado de entidades (tablas + modales) y ambiente dev con datos semilla.
+- **Semana 2 (Sprint 2):** reportes (API + web) finalizados; **bootstrap** de móviles con flujos mínimos conectados.
+- **Semana 3 (Sprint 3):** logística (optimización, rutas activas, tracking) en backend y web; móviles completados y listos para demo.
