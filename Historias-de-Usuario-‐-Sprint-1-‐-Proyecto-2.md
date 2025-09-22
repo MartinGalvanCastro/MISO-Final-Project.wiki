@@ -380,5 +380,5 @@
 
 
 ---
-# JIRA estaba caido
+# JIRA estaba caido :c
 <img width="1628" height="1044" alt="Screenshot from 2025-09-21 23-56-15" src="https://github.com/user-attachments/assets/5ef75f5f-c469-43b9-bda7-1c15f051b9fc" />
