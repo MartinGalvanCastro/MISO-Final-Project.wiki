@@ -3,7 +3,7 @@
 
 ---
 
-### Sprint 1 — Backend sólido + Web base (Semana 1)
+### Sprint 1 — Backend sólido + Web base (2 Semanas)
 **Objetivo:** dejar operativos los servicios principales y la web con login y creación/listado de entidades clave.
 
 **Alcance funcional**
@@ -47,7 +47,7 @@
 
 ---
 
-### Sprint 2 — Web completa + Reportes + Arranque móviles (Semana 2)
+### Sprint 2 — Web completa + Reportes + Arranque móviles (2 Semanas)
 **Objetivo:** completar la web con **reportes** y habilitar el **bootstrap** de las apps móviles.
 
 **Alcance funcional**
@@ -84,7 +84,7 @@
 
 ---
 
-### Sprint 3 — Logística (rutas/vehículos) + Cierre móviles (Semana 3)
+### Sprint 3 — Logística (rutas/vehículos) + Cierre móviles (3 Semanas)
 **Objetivo:** implementar **optimización de rutas** y **tracking**, finalizar funcionalidades móviles y ultimar pendientes web.
 
 **Alcance funcional**
