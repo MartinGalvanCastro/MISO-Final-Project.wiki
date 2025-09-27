@@ -73,3 +73,10 @@
 * [HUs Sprint 1 - Proyecto 2](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Historias-de-Usuario-%E2%80%90-Sprint-1-%E2%80%90-Proyecto-2)
 
 ## Semana 8
+* [Aquitectura Final](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Arquitectura-Final)
+* [HUs Sprint 1 Detalladas](https://misw4501medsupply.atlassian.net/jira/software/projects/T2/list)
+* [Prototipos]()
+* [Lecciones aprendidas]()
+* [Plan de Trabajo]()
+* [Video Semana 8]()
+
