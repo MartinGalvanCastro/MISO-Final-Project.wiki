@@ -1,4 +1,4 @@
-# Lecciones Aprendidas (con cariño, ironía y un toque pasivo/agresivo)
+# Lecciones Aprendidas
 
 1. **Los links mágicos**  
    Nunca, jamás, confíes en que mandar *el link general* a la wiki sea suficiente.  
@@ -25,7 +25,7 @@
    Documentar todo con capturas, videos, subtítulos y hasta hologramas,  
    porque al parecer si no queda incrustado hasta en PDF firmado por notario, **no existe**.  
 
-6. **Feedback: edición extendida**  
+6. **Feedback**  
    El ciclo es claro: entregas → silencio total → recibes feedback cuando ya no sirve de nada.  
    Pero hey, al menos sirve para tu yo del pasado… o para llorar en retrospectiva.  
 
