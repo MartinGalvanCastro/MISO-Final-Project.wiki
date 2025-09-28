@@ -1,14 +1,14 @@
 # Proyecto Final II — MediSupply
 ## Plan de trabajo (Sprints 1, 2 y 3)
 
----
-
 ### Sprint 1 — Backend sólido + Web base (2 Semanas)
 **Objetivo:** dejar operativos los servicios principales y la web con login y creación/listado de entidades clave.
 
 **Alcance funcional**
 - **Autenticación y acceso**
-  - Web con login de administrador
+  - (Pendiente de decisión) La implementación del **login de administrador** se evaluará en la semana previa al inicio del bimestre.  
+    - Si se cuenta con adelantos suficientes, se incluirá en la **Semana 1**.  
+    - En caso contrario, se moverá a la **Semana 2**.  
 - **Catálogo y maestros**
   - Proveedores: crear y listar.
   - Productos: crear individual y **carga masiva** por archivo; listar.
@@ -33,24 +33,24 @@
 - Ambiente dev desplegado con datos de ejemplo.
 
 **Hitos**
-- H1: Login de administrador funcionando.
-- H2: CRUD de proveedores en FE y BE.
-- H3: CRUD de productos de proveedores en FE y BE.
-- H4: CRUD de vendedores en FE y BE.
-- H5: CRUD de planes de vendedores en FE y BE.
-- H6: CRUD de inventario en FE y BE.
-- H7: CRUD de bodegas en FE y BE.
+- H1: CRUD de proveedores en FE y BE.
+- H2: CRUD de productos de proveedores en FE y BE.
+- H3: CRUD de vendedores en FE y BE.
+- H4: CRUD de planes de vendedores en FE y BE.
+- H5: CRUD de inventario en FE y BE.
+- H6: CRUD de bodegas en FE y BE.
+- (Opcional, según decisión previa al sprint) Login de administrador funcionando.
 
 **Dependencias**
 - Esquema de datos inicial aprobado.
 - Archivo de plantilla para **carga masiva** (CSV/XLSX) validado por negocio.
 
----
-
 ### Sprint 2 — Web completa + Reportes + Arranque móviles (2 Semanas)
 **Objetivo:** completar la web con **reportes** y habilitar el **bootstrap** de las apps móviles.
 
 **Alcance funcional**
+- **Autenticación y acceso**
+  - En caso de no haberse implementado en la Semana 1, se ejecutará aquí el **login de administrador**.  
 - **Reportes (backend)**
   - API para iniciar ejecuciones y consultar estado/resultado.
   - Persistencia del último resultado por tipo:
@@ -72,17 +72,17 @@
 - API de reportes operativa con tipos definidos.
 - Web: vista de reportes según Figma (tabla, modal de generación y detalle).
 - Repositorio RN con navegación y pantallas base para Ventas y Clientes conectadas al backend.
+- (En caso de haberse diferido) Login de administrador integrado.
 
 **Hitos**
 - H1: “Generar reporte” disponible desde la web; estado y resultado visibles.
 - H2: Primer reporte de “Ventas por vendedor (QTD)” consultable en detalle.
 - H3: Apps móviles con login y flujo mínimo de creación/consulta de pedidos.
+- (Opcional) Login de administrador disponible si no se implementó en Sprint 1.
 
 **Dependencias**
 - Definición final de campos mostrados en los reportes.
 - Usuarios demo para login en móviles (credenciales y roles alineados al backend).
-
----
 
 ### Sprint 3 — Logística (rutas/vehículos) + Cierre móviles (3 Semanas)
 **Objetivo:** implementar **optimización de rutas** y **tracking**, finalizar funcionalidades móviles y ultimar pendientes web.
@@ -118,8 +118,6 @@
 **Dependencias**
 - Parâmetros de negocio para optimización (p.ej., ventanas horarias, cadena de frío, capacidad).
 - Datos de ejemplo suficientes para validar rutas y tracking.
-
----
 
 ## Resumen temporal y de alcance
 
