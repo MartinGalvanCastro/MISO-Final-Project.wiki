@@ -1,5 +1,3 @@
-# Lecciones Aprendidas
-
 1. **Los links mágicos**  
    Nunca, jamás, confíes en que mandar *el link general* a la wiki sea suficiente.  
    Lo correcto es mandar **links individuales, uno por cada coma del documento**,  
