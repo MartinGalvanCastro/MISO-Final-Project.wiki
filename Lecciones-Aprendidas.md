@@ -33,4 +33,13 @@
 
 8. **El alumno zen**  
    Al final del día, lo más valioso que aprendes no es arquitectura de software ni supply chain.  
-   Es **respirar profundo y aceptar que el 0 es parte del proceso educativo**. Namasté.  
+   Es **respirar profundo y aceptar que el 0 es parte del proceso educativo**. Namasté.
+
+9. **Mantén la calma, conserva el cabello**  
+   Perder la paciencia es peor que perder puntos: corres el riesgo de quedarte calvo.  
+   Y créeme, la calvicie académica no se recupera con repeticiones de bimestre.  
+
+10. **Mientras tengas cabello, hay esperanza**  
+   Porque siempre puedes volver a cursar el bimestre,  
+   con la ilusión intacta y la melena en su lugar.  
+   El cabello es el verdadero prerequisito de la materia.
