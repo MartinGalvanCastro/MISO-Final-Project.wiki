@@ -7,8 +7,8 @@
 **Alcance funcional**
 - **Autenticación y acceso**
   - (Pendiente de decisión) La implementación del **login de administrador** se evaluará en la semana previa al inicio del bimestre.  
-    - Si se cuenta con adelantos suficientes, se incluirá en la **Semana 1**.  
-    - En caso contrario, se moverá a la **Semana 2**.  
+    - Si se cuenta con adelantos suficientes, se incluirá en el **Sprint 1**.  
+    - En caso contrario, se moverá al **Sprint 2**.  
 - **Catálogo y maestros**
   - Proveedores: crear y listar.
   - Productos: crear individual y **carga masiva** por archivo; listar.
@@ -50,7 +50,7 @@
 
 **Alcance funcional**
 - **Autenticación y acceso**
-  - En caso de no haberse implementado en la Semana 1, se ejecutará aquí el **login de administrador**.  
+  - En caso de no haberse implementado en el Sprint 1, se ejecutará aquí el **login de administrador**.  
 - **Reportes (backend)**
   - API para iniciar ejecuciones y consultar estado/resultado.
   - Persistencia del último resultado por tipo:
