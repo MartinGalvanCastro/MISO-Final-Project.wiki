@@ -77,6 +77,6 @@
 * [HUs Sprint 1 Detalladas](https://misw4501medsupply.atlassian.net/jira/software/projects/T2/list)
 * [Prototipos](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Prototipos-Finales)
 * [Lecciones aprendidas]()
-* [Plan de Trabajo]()
+* [Plan de Trabajo Final]()
 * [Video Semana 8]()
 
