@@ -58,7 +58,7 @@ Las pérdidas por vencimiento de productos, los pedidos rechazados y los cuellos
 #### Riesgos técnicos
 * **Integración entre componentes**: Fallas o incompatibilidades en la comunicación entre microservicios, APIs y aplicaciones cliente.
 * **Escalabilidad bajo alta demanda**: Riesgo de degradación de rendimiento en campañas sanitarias masivas o emergencias.
-* **Disponibilidad de la infraestructura**: Interrupciones o fallos en servicios de nube o en Kubernetes que afecten la operación continua.
+* **Disponibilidad de la infraestructura**: Interrupciones o fallos en servicios de nube que afecten la operación continua.
 #### Riesgos operativos
 * **Falta de recursos especializados**: Limitaciones en la cantidad y especialización del personal de arquitectura y desarrollo asignado al proyecto.
 * **Gestión de inventarios y trazabilidad**: Errores en el registro o seguimiento de productos que puedan generar pérdidas o incumplimientos regulatorios.
