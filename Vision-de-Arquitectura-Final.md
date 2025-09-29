@@ -173,8 +173,11 @@ RUTA_ENTREGA: Rutas diarias optimizadas para la flota de 90 vehículos con múlt
 **Gestión de stock por lote:** INVENTARIO incluye número de lote y fecha de vencimiento, esencial para productos médicos sensibles y para reducir las pérdidas por vencimiento (objetivo: reducción del 60%).
 
 ## Vista de Despliegue
+<img width="1370" height="1125" alt="image" src="https://github.com/user-attachments/assets/ecb7eba7-6456-4515-a4b8-9c2fab628133" />
 
-## Diseño Detallado
+Para el despliegue del sistema, se van a usar los servicios de **ECS Fargate**, creando un cluster que contenga como tasks los diferentes microservicios a desplegar. Para asegurar la comunicación entre los microservicios y que esta no sea a través del ALB, vamos a usar el servicio de **ECS Service Connect**, que actúa como un service mesh sobre el sistema (este no incluye un costo adicional sobre el consumo de ECS). 
+Para la parte de monitoreo, alertas y logs vamos a usar **CloudWatch**, manteniendo el consumo sobre lo especificado en el free tier. Para la parte de autenticación y autorización sobre el sistema, vamos a usar **AWS Cognito**. 
+Como capa de persistencia vamos a usar múltiples bases de datos **RDS PostgreSQL** dentro del free tier para aplicar el patrón de Database per Service. Como cola de mensajería se usará **SQS** y usaremos **S3** para almacenamiento de archivos estáticos.
 
 
 ## Patrones detallados 
