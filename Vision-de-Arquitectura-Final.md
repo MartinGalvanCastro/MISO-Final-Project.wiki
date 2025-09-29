@@ -102,6 +102,26 @@ Este diagrama representa la vista de componentes del sistema para cumplir con lo
 ### Vista Funcional - Diagrama de Modulos - Backend
 <img width="994" height="1125" alt="image" src="https://github.com/user-attachments/assets/27b5b68f-4fff-40fd-a897-fb0c37d1d9c6" />
 
+# Estructura de Paquetes y Patrones de Diseño
+
+Para la estructura de paquetes del proyecto, decidimos aplicar principios del **Domain-Driven Design** y **Arquitectura Hexagonal**, lo cual nos da como resultado la aplicación de patrones detallados de diseño como:
+
+**Puertos y Adaptadores (Arquitectura Hexagonal)**: Separa el núcleo de dominio mediante puertos (interfaces) y adaptadores (implementaciones concretas), permitiendo que la lógica de negocio permanezca independiente de la tecnología.
+
+**Inversión de Dependencias**: Los módulos de alto nivel dependen de abstracciones en lugar de implementaciones concretas, facilitando pruebas y flexibilidad tecnológica.
+
+**Patrón Repository**: Abstrae la persistencia de datos mediante interfaces específicas por agregado, permitiendo cambiar tecnologías de base de datos sin afectar el dominio.
+
+**Responsabilidad Única**: Cada clase maneja una única preocupación bien delimitada, reduciendo el acoplamiento y facilitando el mantenimiento.
+
+**Abierto/Cerrado**: Los servicios se extienden mediante nuevas implementaciones sin modificar código existente, minimizando riesgos en cambios.
+
+**Controller/Facade**: El BFF coordina operaciones multi-servicio y proporciona una interfaz simplificada para las aplicaciones cliente.
+
+**Creador**: Los servicios de aplicación crean entidades de dominio porque poseen el contexto y conocimiento necesario de las reglas de negocio.
+
+**Bajo Acoplamiento/Alta Cohesión**: Organiza la estructura interna en capas con responsabilidades definidas, agrupando funcionalidades por razones de cambio similares.
+
 
 
 ## Modelo de Dominio
