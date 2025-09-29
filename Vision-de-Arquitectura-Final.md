@@ -74,15 +74,82 @@ Las pérdidas por vencimiento de productos, los pedidos rechazados y los cuellos
 Para nuestra vista de contexto, se contemplan tres actores principales en el sistema. El administrador web, que interactúa con MeddiSupply a través de un portal web. Un Usuario Vendedor, que interactúa con el sistema a través de una aplicación móvil, y un usuario cliente (Hospital, Centro Médico, etc.)
 
 ## Modelo de Componente
+
+Para la solución de los requerimientos planteados, se propone una arquitectura basada en microservicios que permite abordar de manera efectiva los desafíos técnicos y operacionales críticos de MediSupply:
+- Escalabilidad independiente: Permite escalar componentes específicos según su carga particular. Por ejemplo, durante campañas sanitarias, el módulo de procesamiento de pedidos puede escalar automáticamente de 100 a 400 pedidos/minuto sin escalar todo el sistema, optimizando recursos y costos mientras garantiza la continuidad del servicio en momentos críticos.
+- Despliegue independiente: Cada microservicio se actualiza sin afectar otros componentes, cumpliendo con los requisitos de mantenibilidad donde las actualizaciones deben completarse en tiempos acotados (≤20 horas/hombre para rutas, ≤30 horas/hombre para compras), eliminando ventanas de mantenimiento y permitiendo operación continua 7x24x365.
+- Alta disponibilidad y resiliencia: El aislamiento de fallos garantiza disponibilidad ≥99.95%. Si un servicio falla, los servicios críticos continúan operando, fundamental para una cadena de suministro médica donde interrupciones tienen consecuencias clínicas y financieras significativas.
+
+Adicionalmente, se implementará un patrón Backend for Frontend como API Gateway, proporcionando un único punto de entrada para las aplicaciones cliente. Este patrón simplifica la integración al ofrecer endpoints específicos optimizados para cada tipo de cliente, reduciendo la complejidad de comunicación directa con múltiples microservicios, mejorando la seguridad mediante autenticación centralizada, y permitiendo adaptar las respuestas según las necesidades particulares de cada plataforma. Para mantener la transaccionalidad en el sistema distribuido, se utilizará el patrón Saga con Orquestación, que garantiza la consistencia en operaciones de negocio que abarcan múltiples microservicios con bases de datos independientes.
+
 ### Vista Funcional - Diagrama C&C - Portal Web
+<img width="1378" height="1125" alt="image" src="https://github.com/user-attachments/assets/4ca11b92-0698-4137-aad4-d50762d9e952" />
+
+Este diagrama representa la vista de componentes del sistema para cumplir con los requerimientos del portal web. Para la comunicación entre microservicios se utiliza una aproximación híbrida que combina comunicación síncrona y asíncrona según las características de cada operación. Las operaciones síncronas (mediante REST) se reservan para transacciones que requieren respuesta inmediata y tienen tiempos de ejecución predecibles y cortos. Por otro lado, la comunicación asíncrona (mediante eventos) se implementa para tareas de larga duración o que no requieren respuesta inmediata, como la generación de reportes consolidados, u optimización de rutas complejas. En estos casos, el BFF suscribe a los tópicos relevantes del message broker y actualiza la interfaz gráfica del usuario en tiempo real mediante WebSockets o Server-Sent Events (SSE), proporcionando retroalimentación continua sin bloquear la experiencia del usuario mientras se completan las operaciones en segundo plano.
+
 
 ### Vista Funcional - Diagrama C&C - Aplicación Vendedores
+<img width="1480" height="1125" alt="image" src="https://github.com/user-attachments/assets/08144552-18d5-4e36-a6cc-348f2c830299" />
+
+Este diagrama representa la vista de componentes del sistema para cumplir con los requerimientos de la aplicación móvil utilizada por vendedores. La comunicación entre microservicios utiliza una aproximación híbrida síncrona y asíncrona según las características de cada operación. Las operaciones síncronas (mediante REST) se usan para transacciones que requieren respuesta inmediata. La comunicación asíncrona (mediante eventos) se implementa para tareas de mayor duración como procesamiento de videos con generación de recomendaciones o sincronización de catálogos de productos.
+Para garantizar el requerimiento de creación de pedidos con consulta de inventario en tiempo real (≤2 segundos), el BFF se suscribe a eventos de órdenes creadas. Cuando otro vendedor crea un pedido que reduce el stock disponible, el BFF notifica inmediatamente a todos los vendedores con sesiones activas, actualizando el inventario en sus pantallas.
+
 
 ### Vista Funcional - Diagrama C&C - Aplicación Clientes
+<img width="2000" height="1061" alt="image" src="https://github.com/user-attachments/assets/e363512a-d1b6-459f-849e-c0b8d45b37a6" />
+Este diagrama representa la vista de componentes del sistema para cumplir con los requerimientos de la aplicación móvil utilizada por clientes. Para este escenario solo nos centramos en operaciones sincronas (mediante REST) ya que son operaciones transacciones que requieren respuesta inmediata y de corta duracion.
 
-### Vista Funcional - Diagrama de Modules - Backend
+### Vista Funcional - Diagrama de Modulos - Backend
+
 
 ## Modelo de Dominio
 ### Modelo Entidad Relación
+<img width="3840" height="2235" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
+
+Este modelo representa la estructura de datos distribuida entre los microservicios del sistema MediSupply, diseñado para gestionar la cadena de suministro de productos médicos.
+Microservicios y sus Entidades
+Servicio de Vendedores
+Gestiona la fuerza comercial y sus actividades:
+
+VENDEDOR: Representa a los 150 representantes comerciales con su información básica y territorio asignado
+PLAN_VENTAS: Define metas trimestrales/anuales por vendedor (ventas en USD o cantidad de pedidos)
+VISITA: Registra cada visita a clientes con notas, recomendaciones y evidencia fotográfica
+REPORTE: Almacena reportes de desempeño generados (ventas, visitas, cumplimiento)
+
+Servicio de Clientes
+Administra los clientes institucionales:
+
+CLIENTE: Instituciones de salud (hospitales, clínicas, laboratorios) con información tributaria y contacto. Cada cliente está asignado a un vendedor específico (20-30 clientes por vendedor)
+
+Servicio de Órdenes
+Gestiona el ciclo de vida de los pedidos:
+
+PEDIDO: Pedido realizado por un cliente (creado por vendedor durante visita o directamente por el cliente vía móvil/web) con estados desde "pendiente" hasta "entregado"
+ITEM_PEDIDO: Líneas individuales de cada pedido con producto, cantidad y precio
+
+Servicio de Catálogo de Productos
+Mantiene el catálogo de 5,500 productos activos:
+
+PROVEEDOR: Red de más de 400 proveedores certificados
+PRODUCTO: Productos categorizados (medicamentos especiales, insumos quirúrgicos, reactivos, equipos biomédicos) con precio estándar
+
+Servicio de Inventario
+Controla el stock en los 25 centros de distribución:
+
+BODEGA: Centros de distribución ubicados en los 4 países
+INVENTARIO: Stock específico por producto, bodega y lote, incluyendo cantidad total, reservada, número de lote y fecha de vencimiento
+
+Servicio de Entregas
+Planifica y ejecuta la logística:
+
+RUTA_ENTREGA: Rutas diarias optimizadas para la flota de 90 vehículos con múltiples pedidos agrupados
+
+**Características Importantes del Diseño**
+
+**Referencias entre microservicios: **Las relaciones marcadas como "SOLO REFERENCIA" (ej: cliente_id en PEDIDO) indican que el ID se almacena pero los datos completos residen en otro microservicio, manteniendo la independencia de cada servicio.
+**Trazabilidad completa:** Un PEDIDO mantiene referencias a CLIENTE, VENDEDOR, VISITA y RUTA, permitiendo rastrear toda la cadena desde la visita hasta la entrega, cumpliendo requisitos regulatorios.
+**Gestión de stock por lote:** INVENTARIO incluye número de lote y fecha de vencimiento, esencial para productos médicos sensibles y para reducir las pérdidas por vencimiento (objetivo: reducción del 60%).
+
+## Vista de Despliegue
 
 ## Diseño Detallado
