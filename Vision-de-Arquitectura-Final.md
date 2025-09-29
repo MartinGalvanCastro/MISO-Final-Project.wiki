@@ -100,6 +100,8 @@ Para garantizar el requerimiento de creación de pedidos con consulta de inventa
 Este diagrama representa la vista de componentes del sistema para cumplir con los requerimientos de la aplicación móvil utilizada por clientes. Para este escenario solo nos centramos en operaciones sincronas (mediante REST) ya que son operaciones transacciones que requieren respuesta inmediata y de corta duracion.
 
 ### Vista Funcional - Diagrama de Modulos - Backend
+<img width="994" height="1125" alt="image" src="https://github.com/user-attachments/assets/27b5b68f-4fff-40fd-a897-fb0c37d1d9c6" />
+
 
 
 ## Modelo de Dominio
