@@ -193,3 +193,9 @@ RUTA_ENTREGA: Rutas diarias optimizadas para la flota de 90 vehículos con múlt
 | **Experto en Información** | Cada microservicio es autoridad en su dominio específico. | A-01: Reduce puntos de falla al distribuir responsabilidades, mejorando disponibilidad 99.95% |
 | **Creador** | Servicios de aplicación crean entidades de dominio porque poseen el contexto y conocimiento de reglas de negocio necesarias. | A-07: Centraliza validación server-side en el punto de creación de entidades |
 | **Bajo Acoplamiento/Alta Cohesión** | Estructura interna de microservicios organizada en capas con responsabilidades definidas. Funcionalidades agrupadas por razones de cambio similares. | A-04, A-06: Facilita testing aislado y rollback independiente por capa |
+
+## Refinamiento por los resultados de los expermientos
+### Experimento 1: Experimento de Escalabilidad - Pico de Demanda Sanitaria
+
+Validar que el **Ordenes Service** puede escalar horizontalmente de 100 pedidos/min a 400 pedidos/min en menos de 2 minutos durante una emergencia sanitaria, ejecutando el experimento de forma aislada. El experimento validará que cada pedido exitoso incluye: verificación de stock con Inventario Service, aplicación de reglas de negocio, y publicación del evento "Orden Creada" en SQS.
+
