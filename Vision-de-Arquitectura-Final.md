@@ -126,7 +126,7 @@ Para la estructura de paquetes del proyecto, decidimos aplicar principios del **
 
 ## Modelo de Dominio
 ### Modelo Entidad Relación
-<img width="1040" height="1035" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
+<img width="1040" height="805" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
 
 Este modelo representa la estructura de datos distribuida entre los microservicios del sistema MediSupply, diseñado para gestionar la cadena de suministro de productos médicos.
 Microservicios y sus Entidades
