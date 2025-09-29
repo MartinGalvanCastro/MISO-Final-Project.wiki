@@ -78,5 +78,5 @@
 * [Prototipos](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Prototipos-Finales)
 * [Lecciones aprendidas](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Lecciones-Aprendidas)
 * [Plan de Trabajo Final](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Plan-de-trabajo-%E2%80%90-Final)
-* [Video Semana 8]()
+* [Video Semana 8](https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Video-semana-8)
 
