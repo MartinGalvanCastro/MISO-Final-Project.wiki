@@ -104,7 +104,7 @@ Este diagrama representa la vista de componentes del sistema para cumplir con lo
 
 ## Modelo de Dominio
 ### Modelo Entidad Relación
-<img width="1840" height="2235" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
+<img width="1040" height="2235" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
 
 Este modelo representa la estructura de datos distribuida entre los microservicios del sistema MediSupply, diseñado para gestionar la cadena de suministro de productos médicos.
 Microservicios y sus Entidades
