@@ -203,7 +203,19 @@ RUTA_ENTREGA: Rutas diarias optimizadas para la flota de 90 vehículos con múlt
 
 - Como cambio nuestra arquitectura inicial?
 Este experimento nos ayudó a refinar nuestra arquitectura en la parte de la comunicación entre los diferentes microservicios y la capa de persistencia (Base de Datos). El equipo, gracias a esto, definió usar un patrón de **Database Per Service** y aplicar estrategias de desnormalización y consistencia eventual de los datos. Esto se debe a que encontramos que al tener una base de datos singular podemos presentar problemas de vecinos ruidosos, lo cual afecta el desempeño de la aplicación, aumentando la latencia y la tasa de errores. 
-
 Además, esto llevó al equipo al debate sobre si usar una base de datos relacional o no relacional en los diferentes microservicios. Como decisión se tomó usar una base de datos relacional como **PostgreSQL**, ya que identificamos que tenemos operaciones que frecuentemente requieren un alto componente relacional, algo que con bases de datos como DynamoDB representa un problema, ya que requiere agregar índices secundarios en algunos casos o revisar dentro de un arreglo de elementos en el documento del objeto.
 
 ### Experimento 2: Experimento de Disponibilidad - Falla en Microservicio en Despliegue  
+
+- Objetivo: Validar que, durante un despliegue de nueva versión en AWS ECS con 2 contenedores, si una falla por error de código, el sistema la **revierte en menos de 3 minutos** y la otra tarea **no se ve afectada**, manteniendo la disponibilidad del servicio durante una alta demanda (400 usuarios).  
+
+
+- Resultados: https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-2
+
+- Como cambio nuestra arquitectura inicial?
+Este experimento nos ayudó a refinar nuestra arquitectura en la parte de observabilidad, detección y manejo de errores en nuestra aplicación. En la propuesta inicial no incluíamos componentes o sistemas dedicados a la observabilidad del sistema, por lo que no teníamos información de métricas clave como los percentiles de latencia, porcentaje de tasa de errores, número de instancias, etc. Con este experimento decidimos agregar el servicio de **CloudWatch** para implementar monitores sobre diferentes métricas de la aplicación y obtener estos insights. Además de esto, replanteamos completamente nuestro pipeline de CI/CD, de manera que los monitores fueran capaces de abortar despliegues y ejecutar rollbacks automáticos cuando fuera necesario.
+<img width="1047" height="260" alt="image" src="https://github.com/user-attachments/assets/2c6219a5-807d-4f2b-9784-7d614744d51c" />
+
+
+
+
