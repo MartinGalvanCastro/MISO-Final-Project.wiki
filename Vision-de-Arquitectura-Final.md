@@ -126,7 +126,7 @@ Para la estructura de paquetes del proyecto, decidimos aplicar principios del **
 
 ## Modelo de Dominio
 ### Modelo Entidad Relación
-<img width="1040" height="805" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
+<img width="1040" height="1035" alt="ER Final Final" src="https://github.com/user-attachments/assets/67f048c6-123c-4565-b786-5fa17c54a507" />
 
 Este modelo representa la estructura de datos distribuida entre los microservicios del sistema MediSupply, diseñado para gestionar la cadena de suministro de productos médicos.
 Microservicios y sus Entidades
@@ -197,5 +197,13 @@ RUTA_ENTREGA: Rutas diarias optimizadas para la flota de 90 vehículos con múlt
 ## Refinamiento por los resultados de los expermientos
 ### Experimento 1: Experimento de Escalabilidad - Pico de Demanda Sanitaria
 
-Validar que el **Ordenes Service** puede escalar horizontalmente de 100 pedidos/min a 400 pedidos/min en menos de 2 minutos durante una emergencia sanitaria, ejecutando el experimento de forma aislada. El experimento validará que cada pedido exitoso incluye: verificación de stock con Inventario Service, aplicación de reglas de negocio, y publicación del evento "Orden Creada" en SQS.
+- Objetivo: Validar que el **Ordenes Service** puede escalar horizontalmente de 100 pedidos/min a 400 pedidos/min en menos de 2 minutos durante una emergencia sanitaria, ejecutando el experimento de forma aislada. El experimento validará que cada pedido exitoso incluye: verificación de stock con Inventario Service, aplicación de reglas de negocio, y publicación del evento "Orden Creada" en SQS.
 
+- Resultados: https://github.com/MartinGalvanCastro/MISO-Final-Project/wiki/Evidencia-Experimento-1
+
+- Como cambio nuestra arquitectura inicial?
+Este experimento nos ayudó a refinar nuestra arquitectura en la parte de la comunicación entre los diferentes microservicios y la capa de persistencia (Base de Datos). El equipo, gracias a esto, definió usar un patrón de **Database Per Service** y aplicar estrategias de desnormalización y consistencia eventual de los datos. Esto se debe a que encontramos que al tener una base de datos singular podemos presentar problemas de vecinos ruidosos, lo cual afecta el desempeño de la aplicación, aumentando la latencia y la tasa de errores. 
+
+Además, esto llevó al equipo al debate sobre si usar una base de datos relacional o no relacional en los diferentes microservicios. Como decisión se tomó usar una base de datos relacional como **PostgreSQL**, ya que identificamos que tenemos operaciones que frecuentemente requieren un alto componente relacional, algo que con bases de datos como DynamoDB representa un problema, ya que requiere agregar índices secundarios en algunos casos o revisar dentro de un arreglo de elementos en el documento del objeto.
+
+### Experimento 2: Experimento de Disponibilidad - Falla en Microservicio en Despliegue  
