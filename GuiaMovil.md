@@ -1,6 +1,6 @@
 ## Credenciales de Prueba
-- Correo: testclient1763244560@medisupply.com
-- Contraseña: TestClient@123
+- Correo: testseller1763244506@medisupply.com
+- Contraseña: Seller@123
 
 ## Requisitos
 - Instalar la app en dispositivo Android: (https://github.com/MartinGalvanCastro/medisupply-mobile/releases/tag/1.0.0) 
